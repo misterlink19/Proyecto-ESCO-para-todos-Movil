@@ -1,4 +1,5 @@
-import { NavLink, useLocation } from "react-router-dom";
+// src/components/header.jsx
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { IonHeader, IonToolbar } from "@ionic/react";
@@ -6,12 +7,20 @@ import { useTranslation } from "react-i18next";
 import logo from "../assets/logo.png";
 import { useAuth } from "@/contexts/AuthContext";
 import LanguageSelector from "./ui/LanguageSelector";
+import UserDropdown from "./ui/UserDropdown";
 
 const Header = () => {
   const { t, i18n } = useTranslation();
   const { isAuthenticated, user, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  // Detectamos si el usuario tiene rol de "ADMIN"
+  // Ajusta esto según tu esquema de roles (user.roles, user.role, etc.)
+  const isAdmin = isAuthenticated && Array.isArray(user?.roles)
+    ? user.roles.includes("ADMIN")
+    : user?.role === "ADMIN";
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
@@ -25,6 +34,15 @@ const Header = () => {
     { name: t("nav.contact"), href: "/contact" },
   ];
 
+  const handleLogout = () => {
+    logout();
+    if (pathname === "/perfil") {
+      navigate("/", { replace: true });
+    } else {
+      window.location.reload();
+    }
+  };
+
   return (
     <>
       <IonHeader className="!bg-white dark:!bg-gray-950 shadow-sm">
@@ -35,7 +53,7 @@ const Header = () => {
                 <img src={logo} alt="ESCO para todos" className="h-10 w-auto" />
               </NavLink>
 
-              {/* Navegación (Desktop) */}
+              {/* Navegación Desktop */}
               <nav className="hidden md:flex items-center space-x-6">
                 {navigation.map((item) => (
                   <NavLink
@@ -52,11 +70,26 @@ const Header = () => {
                     {item.name}
                   </NavLink>
                 ))}
+
+                {/* Si es Admin, mostramos el enlace a /usuarios */}
+                {isAdmin && (
+                  <NavLink
+                    to="/usuarios"
+                    className={({ isActive }) =>
+                      `text-sm font-medium transition-colors hover:!text-blue-600 ${
+                        isActive
+                          ? "!text-blue-600"
+                          : "!text-gray-700 dark:!text-gray-300"
+                      }`
+                    }
+                  >
+                    {t("nav.usuarios")}
+                  </NavLink>
+                )}
               </nav>
 
-              {/* Botones + Language Selector (Desktop) */}
+              {/* Botones / Perfil Desktop */}
               <div className="hidden md:flex items-center space-x-3 relative">
-                {/* 🌐 Selector flotante */}
                 <LanguageSelector onLanguageChange={changeLanguage} />
 
                 {!isAuthenticated ? (
@@ -75,21 +108,11 @@ const Header = () => {
                     </NavLink>
                   </>
                 ) : (
-                  <>
-                    <div className="text-sm text-gray-700 dark:text-gray-300 py-1.5">
-                      👤 {user?.email || t("nav.user")}
-                    </div>
-                    <button
-                      onClick={logout}
-                      className="bg-blue-600 text-white text-sm px-4 py-1.5 rounded hover:bg-blue-700"
-                    >
-                      {t("nav.logout")}
-                    </button>
-                  </>
+                  <UserDropdown user={user} onLogout={handleLogout} />
                 )}
               </div>
 
-              {/* Menú móvil (Botón toggle) */}
+              {/* Toggle Mobile */}
               <div className="md:hidden">
                 <button
                   type="button"
@@ -109,7 +132,7 @@ const Header = () => {
         </IonToolbar>
       </IonHeader>
 
-      {/* Menú móvil desplegable */}
+      {/* Menú Mobile */}
       {isMenuOpen && (
         <div className="md:hidden bg-white dark:bg-gray-950 shadow-md z-50 relative">
           <div className="space-y-1 px-4 pb-4 pt-2">
@@ -128,7 +151,21 @@ const Header = () => {
               </NavLink>
             ))}
 
-            {/* 🌐 Idiomas en menú móvil */}
+            {/* Si es Admin, mostramos el botón a /usuarios */}
+            {isAdmin && (
+              <NavLink
+                to="/usuarios"
+                onClick={() => setIsMenuOpen(false)}
+                className={`block rounded-md px-3 py-2 text-base font-medium ${
+                  pathname === "/usuarios"
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-700 hover:bg-gray-50 hover:text-blue-600 dark:text-gray-300 dark:hover:bg-gray-800"
+                }`}
+              >
+                {t("nav.usuarios")}
+              </NavLink>
+            )}
+
             <div className="px-3 py-2">
               <LanguageSelector onLanguageChange={changeLanguage} isMobile={true} />
             </div>
@@ -149,15 +186,20 @@ const Header = () => {
                 </>
               ) : (
                 <>
-                  <div className="text-sm text-gray-700 dark:text-gray-300 px-2">
-                    👤 {user?.email || t("nav.user")}
+                  <div className="text-sm text-gray-700 dark:text-gray-300 px-2 py-1.5">
+                    👤 {user?.nombre || t("nav.user")}
                   </div>
+                  <NavLink to="/perfil" onClick={() => setIsMenuOpen(false)}>
+                    <button className="w-full border border-gray-300 px-4 py-2 text-sm rounded dark:border-gray-600 dark:hover:bg-gray-800">
+                      {t("nav.edit_profile")}
+                    </button>
+                  </NavLink>
                   <button
                     onClick={() => {
-                      logout();
+                      handleLogout();
                       setIsMenuOpen(false);
                     }}
-                    className="w-full bg-blue-600 text-white text-sm px-4 py-2 rounded hover:bg-blue-700"
+                    className="w-full text-sm text-red-600 dark:text-red-400 border border-red-500 px-4 py-2 rounded hover:bg-red-50 dark:hover:bg-red-900"
                   >
                     {t("nav.logout")}
                   </button>

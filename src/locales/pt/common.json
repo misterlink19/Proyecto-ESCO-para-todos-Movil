@@ -7,7 +7,10 @@
     "login": "Entrar",
     "register": "Registrar",
     "logout": "Sair",
-    "user": "Usuário"
+    "user": "Usuário",
+    "edit_profile": "Editar Perfil",
+    "view_profile": "Ver Perfil",
+    "usuarios":"Usuários"
   },
   "language": {
     "es_short": "ES",
