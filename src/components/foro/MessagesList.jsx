@@ -1,17 +1,14 @@
-// src/components/foro/MessagesList.jsx
 import { useEffect, useRef } from "react";
 import { IonText } from "@ionic/react";
 import MessageCard from "./MessageCard";
 
 const MessagesList = ({ messages, currentUserName, emptyText }) => {
-  // 1) Referencia al div que contiene la lista de mensajes
   const containerRef = useRef(null);
 
-  // 2) Cada vez que cambian los mensajes, ajustamos el scrollTop del contenedor
+  // Cada vez que cambian los mensajes, hacemos scroll al final
   useEffect(() => {
     const div = containerRef.current;
     if (div) {
-      // Scroll “suave” al final del contenedor
       div.scrollTo({ top: div.scrollHeight, behavior: "smooth" });
     }
   }, [messages]);
@@ -24,14 +21,14 @@ const MessagesList = ({ messages, currentUserName, emptyText }) => {
     );
   }
 
-  // 3) Ordenamos por timestampRaw ascendente
+  // Ordenamos por fecha ascendente (del más antiguo al más reciente)
   const sortedByDate = [...messages].sort(
     (a, b) => a.timestampRaw.getTime() - b.timestampRaw.getTime()
   );
 
   return (
     <div
-      ref={containerRef} // <-- Aquí ponemos la referencia
+      ref={containerRef}
       className="messages-container"
       style={{
         maxHeight: "400px",
@@ -43,7 +40,8 @@ const MessagesList = ({ messages, currentUserName, emptyText }) => {
       }}
     >
       {sortedByDate.map((msg, index) => {
-        const isCurrentUser = currentUserName && msg.username === currentUserName;
+        const isCurrentUser =
+          currentUserName && msg.username === currentUserName;
         return <MessageCard key={index} msg={msg} isCurrentUser={isCurrentUser} />;
       })}
     </div>

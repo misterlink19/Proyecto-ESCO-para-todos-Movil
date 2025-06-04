@@ -1,55 +1,116 @@
 {
   "details": {
     "notFound": {
-      "title": "Topic Not Found",
-      "message": "The topic you’re looking for doesn’t exist or has been deleted.",
-      "button": "Back to forums"
+      "title": "Topic not found",
+      "message": "The topic you are looking for does not exist or has been deleted.",
+      "button": "Back to forum list"
     },
-    "loading": "Loading...",
+    "loading": "Loading forum...",
     "error": {
-      "prefix": "Error:",
-      "button": "Back to forums"
+      "prefix": "Error loading forum:",
+      "button": "Back to forum list"
     },
-    "backButton": "Back to forums",
+    "backButton": "Back to forum",
     "authorPrefix": "By",
-    "defaultAuthor": "Acuario Community",
+    "defaultAuthor": "Aquarium Community",
     "messageCountSuffix": "{{count}} messages",
     "topicAuthor": "Topic Author",
     "repliesTitle": "Replies ({{count}})",
+    "unknownDate": "Unknown Date",
     "chat": {
+      "unknownUser": "Unknown",
+      "noContent": "[No content]",
+      "sendOrSubscribeError": "Error sending message or subscribing: {{error}}",
+      "notConnectedError": "Not connected to chat. Try reloading the page.",
+      "emptyMessageError": "You cannot send an empty message.",
+      "noMessages": "Be the first to send a message.",
+      "new_message_from": "New message from {{username}}",
       "connecting_chat": "Connecting to chat...",
       "connected": "Chat connected.",
       "connectionError": "Chat connection error",
-      "noMessages": "Be the first to post a message.",
       "messagePlaceholder": "Type your message here...",
       "sendButton": "Send",
-      "notConnectedError": "You are not connected to the chat. Please try again.",
       "loginToParticipate": "Log in to participate in the chat.",
-      "loginLink": "Log in"
+      "loginLink": "Log in",
+      "newMessagesToast": "{{count}} new messages in the forum",
+      "error": {
+        "missingTokenOrId": "Missing JWT token or forum ID for chat.",
+        "stomp": "STOMP connection error: {{message}}",
+        "websocket": "WebSocket error.",
+        "sendMessageFailed": "Failed to send message.",
+        "notConnectedOrEmpty": "Not connected to chat or empty message."
+      }
+    },
+    "subscription": {
+      "subscribe": "Subscribe",
+      "subscribed": "Subscribed",
+      "loginRequired": "You must log in to subscribe or unsubscribe.",
+      "toggleError": "Error toggling subscription: {{error}}"
     }
   },
   "titles": {
     "pageTitle": "Forums",
     "cardTitle": "Forum Topics",
-    "cardDescription": "Browse recent community conversations.",
+    "cardTitlePrefix": "Title",
+    "cardDescription": "Explore recent community conversations.",
     "authorPrefix": "By",
-    "defaultAuthor": "Acuario Community",
+    "defaultAuthor": "Aquarium Community",
     "defaultMessageCount": "0 messages",
     "noForums": "No Forums Created",
     "loadingError": "Error loading forums:",
-    "createForoButton": "Create Forum"
+    "createForoButton": "Create Forum",
+    "forumPageTitle": "Discussion Forum",
+    "messageCountSuffix": "{{count}} messages",
+    "loadings": "Loading forums..."
   },
   "create": {
     "title": "Create New Forum",
     "pageTitle": "Create New Forum",
     "description": "Create a new discussion topic for the community.",
     "tituloLabel": "Forum Title",
-    "tituloPlaceholder": "Ex: Questions about Freshwater Aquariums",
+    "tituloPlaceholder": "E.g.: Questions about Freshwater Aquariums",
     "descripcionLabel": "Description",
     "descripcionPlaceholder": "Describe the purpose of your forum...",
     "submitButton": "Create Forum",
-    "validationError": "Please fill in both title and description.",
-    "success": "Forum successfully created.",
+    "validationError": "Please complete all fields (title and description).",
+    "success": "Forum created successfully.",
     "error": "Error creating forum:"
+  },
+  "forumServiceErrors": {
+    "loadForumsGenericError": "Generic error loading forums.",
+    "loadForumGenericError": "Generic error loading the forum.",
+    "loadMessagesGenericError": "Generic error loading messages.",
+    "loadSubscribersGenericError": "Generic error loading subscribers.",
+    "noAuthToken": "No authentication token available to create a forum.",
+    "createForumGenericError": "Generic error creating the forum.",
+    "noAuthTokenSubscribe": "Authentication token required to subscribe to a forum.",
+    "subscribeUnauthorized": "Unauthorized to subscribe. Invalid or expired token.",
+    "forumNotFoundSubscribe": "Forum not found when attempting to subscribe.",
+    "subscribeUnknownError": "Unknown error when attempting to subscribe to the forum.",
+    "subscribeGenericError": "Generic error subscribing to the forum.",
+    "unsubscribeGenericError": "Generic error unsubscribing from the forum.",
+    "unsubscribeUnknownError": "Unknown error when attempting to unsubscribe from the forum."
+  },
+  "notifications": {
+    "error": {
+      "missingToken": "Missing JWT token to subscribe to notifications.",
+      "stomp": "STOMP connection error in notifications.",
+      "websocket": "WebSocket error in notifications."
+    },
+    "noText": "[No notification text]",
+    "list": {
+      "title": "Notifications",
+      "noNotifications": "No notifications",
+      "checkBackLater": "Check back later for new updates.",
+      "viewForum": "View forum",
+      "close": "Close"
+    }
+  },
+  "connection": {
+    "error": {
+      "missingToken": "Authentication token not found for WebSocket connection.",
+      "stomp": "STOMP connection error: {{message}}",
+      "websocket": "WebSocket connection error."
+    }
   }
 }

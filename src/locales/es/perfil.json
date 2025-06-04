@@ -37,11 +37,19 @@
     },
     "suggestions":{
       "title": "Ocupaciones Sugeridas",
-      "none": "No existen Ocupaciones sugeridas"
+      "none": "No existen Ocupaciones sugeridas",
+      "iscoPrefix": "ISCO" 
     }
   },
   "roles": {
     "administrador": "Administrador",
     "USER": "Usuario"
+  },
+  "datosService": {                                          
+    "tokenNotAvailable": "Token no disponible. El usuario no está autenticado.",
+    "fetchProfileGenericError": "Error genérico al obtener el perfil de usuario.",
+    "fetchProfileUnexpectedResponse": "Respuesta inesperada del servidor al obtener el perfil.",
+    "fetchAllUsersGenericError": "Error genérico al obtener todos los usuarios.",
+    "fetchUserByIdGenericError": "Error genérico al obtener el usuario por ID."
   }
 }

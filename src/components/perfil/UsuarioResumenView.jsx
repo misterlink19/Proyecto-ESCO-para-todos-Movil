@@ -203,7 +203,7 @@ const UsuarioResumenView = ({ usuario }) => {
                       </IonText>
                       {o.codigoIsco && (
                         <IonChip color="medium" style={{ fontSize: "0.75rem" }}>
-                          <IonLabel>ISCO: {o.codigoIsco}</IonLabel>
+                          <IonLabel>{t("profile.suggestions.iscoPrefix")}: {o.codigoIsco}</IonLabel>
                         </IonChip>
                       )}
                     </IonLabel>

@@ -1,7 +1,7 @@
 // src/components/foro/ChatInput.jsx
 import { IonInput, IonItem, IonNote } from "@ionic/react";
 import { Send } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const ChatInput = ({
   messageInput,
@@ -11,6 +11,8 @@ const ChatInput = ({
   user,
   t,
 }) => {
+  const location = useLocation(); // Obtener el objeto location para la ruta actual
+
   return (
     <>
       {user ? (
@@ -60,7 +62,12 @@ const ChatInput = ({
       ) : (
         <IonNote className="ion-padding-top ion-text-center" color="medium">
           {t("details.chat.loginToParticipate")}
-          <Link to="/login" className="font-bold text-blue-600 ml-1">
+          <Link
+            to="/login"
+            //  Pasar el estado 'from' con la ruta actual
+            state={{ from: location.pathname }} 
+            className="font-bold text-blue-600 ml-1"
+          >
             {t("details.chat.loginLink")}
           </Link>
         </IonNote>

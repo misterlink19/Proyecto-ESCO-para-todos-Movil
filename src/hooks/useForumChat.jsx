@@ -1,115 +1,99 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { Client } from '@stomp/stompjs';
-import { API_BASE_URL } from '@/config';
-
-const WEBSOCKET_ENDPOINT = API_BASE_URL.replace(/^http/, 'ws') + '/ws';
+// src/hooks/useForumChat.jsx
+import { useState, useEffect, useCallback } from "react"; // No useRef para el cliente STOMP aquí
+import { useTranslation } from "react-i18next";
+import useSharedStompClient from "./useWebSocketConnection"; // Importa el hook compartido
 
 const useForumChat = (forumId, jwtToken) => {
-  const [isConnected, setIsConnected] = useState(false);
+  const { t } = useTranslation("foros");
+  // Usa el cliente compartido. isConnected y connectionError reflejan el estado de la CONEXIÓN GLOBAL.
+  const { stompClient, isConnected, connectionError } = useSharedStompClient(jwtToken);
+  
+  // Aquí usamos un estado para el chat específico, y las notificaciones también.
   const [forumMessages, setForumMessages] = useState([]);
-  const [notifications, setNotifications] = useState([]);
-  const [error, setError] = useState(null);
-  const stompClient = useRef(null);
+  const [chatNotifications, setChatNotifications] = useState([]); // Renombrado para evitar conflicto con useNotifications
+  const [error, setError] = useState(null); // Para errores específicos del chat
 
-  const connect = useCallback(() => {
-    if (!jwtToken || !forumId) {
-      setError("JWT Token y Forum ID son necesarios para conectar.");
-      return;
-    }
-    if (stompClient.current && stompClient.current.active) {
-      setIsConnected(true);
-      return;
-    }
+  // El estado `isConnected` del chat reflejará la conexión global
+  const [isChatConnected, setIsChatConnected] = useState(false);
 
-    const socket = new WebSocket(WEBSOCKET_ENDPOINT);
-    stompClient.current = new Client({
-      webSocketFactory: () => socket,
-      connectHeaders: { Authorization: `Bearer ${jwtToken}` },
-      debug: () => {},
-      reconnectDelay: 5000,
-      heartbeatIncoming: 4000,
-      heartbeatOutgoing: 4000,
-    });
 
-    stompClient.current.onConnect = (frame) => {
-      setIsConnected(true);
-      setError(null);
-
-      // Suscribirse a mensajes públicos
-      stompClient.current.subscribe(`/topic/foros/${forumId}`, (message) => {
-        const msg = JSON.parse(message.body);
-        // msg.timestamp viene como ISO (LocalDateTime serializado)
-        const rawISO = msg.timestamp || new Date().toISOString();
-        const dateObj = new Date(rawISO);
-
-        const formattedMsg = {
-          username: msg.nombre || msg.username || 'Desconocido',
-          content: msg.content || '[Sin contenido]',
-          // timestampRaw es un Date real
-          timestampRaw: dateObj,
-          // timestamp es la cadena para mostrar
-          timestamp: dateObj.toLocaleString('es-ES'),
-        };
-        setForumMessages((prev) => [...prev, formattedMsg]);
-      });
-
-      // Suscripción a notificaciones privadas
-      stompClient.current.subscribe('/user/queue/notifications', (notif) => {
-        const noti = JSON.parse(notif.body);
-        const text = noti.text || '[Notificación sin texto]';
-        setNotifications((prev) => [...prev, text]);
-      });
-
-      document.getElementById("sendBtn")?.removeAttribute("disabled");
-    };
-
-    stompClient.current.onStompError = (frame) => {
-      setIsConnected(false);
-      setError("Error de conexión STOMP: " + (frame.headers['message'] || frame.body));
-    };
-    stompClient.current.onWebSocketError = (event) => {
-      setIsConnected(false);
-      setError("Error de conexión WebSocket.");
-    };
-    stompClient.current.onDisconnect = () => {
-      setIsConnected(false);
-    };
-
-    stompClient.current.activate();
-  }, [forumId, jwtToken]);
-
-  const disconnect = useCallback(() => {
-    if (stompClient.current && stompClient.current.active) {
-      stompClient.current.deactivate();
-    }
-  }, []);
-
-  const sendMessage = useCallback((content, currentUserName) => {
-    if (stompClient.current && stompClient.current.active && content) {
-      try {
-        stompClient.current.publish({
-          destination: `/app/foros/${forumId}`,
-          body: JSON.stringify({ content: content }),
-        });
-      } catch (e) {
-        setError("No se pudo enviar el mensaje.");
-      }
-    } else {
-      setError("No conectado al chat o mensaje vacío.");
-    }
-  }, [forumId]);
-
+  // Efecto para la suscripción a mensajes del foro
   useEffect(() => {
-    if (jwtToken && forumId) {
-      connect();
+    if (connectionError) {
+      setError(connectionError); // Propaga el error de conexión global
+      setIsChatConnected(false);
+    } else {
+      setError(null);
     }
-    return () => disconnect();
-  }, [connect, disconnect, jwtToken, forumId]);
+
+    if (isConnected && stompClient && forumId) {
+      setIsChatConnected(true);
+      console.log(`[useForumChat] Suscribiendo a /topic/foros/${forumId}`);
+      const subscription = stompClient.subscribe(`/topic/foros/${forumId}`, (message) => {
+        console.log("Incoming message:", message.body);
+        try {
+          const msg = JSON.parse(message.body);
+          const rawISO = msg.timestamp || new Date().toISOString();
+          const dateObj = new Date(rawISO);
+          const formattedMsg = {
+            username: msg.nombre || msg.username || t("details.chat.unknownUser"),
+            content: msg.content || t("details.chat.noContent"),
+            timestampRaw: dateObj,
+            timestamp: dateObj.toLocaleString("es-ES"),
+          };
+          setForumMessages((prev) => [...prev, formattedMsg]);
+
+          setChatNotifications((prev) => [
+            ...prev,
+            {
+              text: t("details.chat.new_message_from", {
+                username: formattedMsg.username,
+              }),
+            },
+          ]);
+        } catch (e) {
+          console.error("Error parsing message from STOMP (forum chat):", e);
+          // Puedes decidir si setear un error aquí para el chat específico
+        }
+      });
+
+      // Función de limpieza para desuscribir
+      return () => {
+        if (subscription) {
+          console.log(`[useForumChat] Desuscribiendo de /topic/foros/${forumId}.`);
+          subscription.unsubscribe();
+        }
+        setIsChatConnected(false); // Cuando se desuscribe, el chat específico ya no está "activo"
+      };
+    } else {
+        setIsChatConnected(false); // Si no hay conexión global o forumId
+    }
+  }, [isConnected, stompClient, forumId, connectionError, t]); // Dependencias
+
+  // Función para enviar mensajes
+  const sendMessage = useCallback(
+    (content) => {
+      if (isConnected && stompClient && content && forumId) { // Usa isConnected del hook compartido
+        try {
+          stompClient.publish({
+            destination: `/app/foros/${forumId}`,
+            body: JSON.stringify({ content }),
+          });
+        } catch (e) {
+          console.error("Failed to publish message:", e);
+          setError(t("details.chat.error.sendMessageFailed"));
+        }
+      } else {
+        setError(t("details.chat.error.notConnectedOrEmpty"));
+      }
+    },
+    [isConnected, stompClient, forumId, t]
+  );
 
   return {
-    isConnected,
+    isConnected: isChatConnected, // Retorna el estado de conexión específico del chat
     forumMessages,
-    notifications,
+    notifications: chatNotifications, // Estas son las notificaciones de nuevos mensajes del foro
     error,
     sendMessage,
   };

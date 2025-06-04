@@ -117,7 +117,7 @@ const ModalAgregarCompetencia = ({ isOpen, onClose, onAdd, usuario }) => {
               padding: "0.5rem",
               border: "1px solid #ccc",
               borderRadius: "0.5rem",
-            }}
+              }}
           >
             {[...new Set(competenciasDisponibles.map((c) => c.tipo))].map((tipo) => (
               <IonSelectOption key={tipo} value={tipo}>
@@ -175,7 +175,6 @@ const ModalAgregarCompetencia = ({ isOpen, onClose, onAdd, usuario }) => {
               </IonItem>
             ))
           )}
-
 
           <IonButton
             expand="block"

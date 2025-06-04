@@ -8,16 +8,18 @@ import logo from "../assets/logo.png";
 import { useAuth } from "@/contexts/AuthContext";
 import LanguageSelector from "./ui/LanguageSelector";
 import UserDropdown from "./ui/UserDropdown";
+import useNotifications from "@/hooks/useNotifications";
+import NotificationsList from "@/components/foro/NotificationsList";
 
 const Header = () => {
   const { t, i18n } = useTranslation();
-  const { isAuthenticated, user, logout } = useAuth();
+  const { isAuthenticated, user, token, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
-  // Detectamos si el usuario tiene rol de "ADMIN"
-  // Ajusta esto según tu esquema de roles (user.roles, user.role, etc.)
+  const { notifications, error: notifError, clearNotifications } = useNotifications(token);
+
   const isAdmin = isAuthenticated && Array.isArray(user?.roles)
     ? user.roles.includes("ADMIN")
     : user?.role === "ADMIN";
@@ -70,8 +72,6 @@ const Header = () => {
                     {item.name}
                   </NavLink>
                 ))}
-
-                {/* Si es Admin, mostramos el enlace a /usuarios */}
                 {isAdmin && (
                   <NavLink
                     to="/usuarios"
@@ -88,11 +88,20 @@ const Header = () => {
                 )}
               </nav>
 
-              {/* Botones / Perfil Desktop */}
+              {/* Botones Desktop (campanita + user) */}
               <div className="hidden md:flex items-center space-x-3 relative">
                 <LanguageSelector onLanguageChange={changeLanguage} />
 
-                {!isAuthenticated ? (
+                {isAuthenticated && (
+                  <>
+                    <NotificationsList
+                      notifications={notifications}
+                      onClear={clearNotifications}
+                    />
+                    <UserDropdown user={user} onLogout={handleLogout} />
+                  </>
+                )}
+                {!isAuthenticated && (
                   <>
                     <NavLink
                       to="/login"
@@ -107,8 +116,6 @@ const Header = () => {
                       {t("nav.register")}
                     </NavLink>
                   </>
-                ) : (
-                  <UserDropdown user={user} onLogout={handleLogout} />
                 )}
               </div>
 
@@ -150,8 +157,6 @@ const Header = () => {
                 {item.name}
               </NavLink>
             ))}
-
-            {/* Si es Admin, mostramos el botón a /usuarios */}
             {isAdmin && (
               <NavLink
                 to="/usuarios"
@@ -165,11 +170,9 @@ const Header = () => {
                 {t("nav.usuarios")}
               </NavLink>
             )}
-
             <div className="px-3 py-2">
               <LanguageSelector onLanguageChange={changeLanguage} isMobile={true} />
             </div>
-
             <div className="mt-4 flex flex-col space-y-2 px-3">
               {!isAuthenticated ? (
                 <>

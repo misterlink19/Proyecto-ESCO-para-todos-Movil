@@ -2,54 +2,115 @@
   "details": {
     "notFound": {
       "title": "Tópico não encontrado",
-      "message": "O tópico que você procura não existe ou foi excluído.",
-      "button": "Voltar aos fóruns"
+      "message": "O tópico que você está procurando não existe ou foi excluído.",
+      "button": "Voltar para a lista de fóruns"
     },
-    "loading": "Carregando...",
+    "loading": "Carregando fórum...",
     "error": {
-      "prefix": "Erro:",
-      "button": "Voltar aos fóruns"
+      "prefix": "Erro ao carregar o fórum:",
+      "button": "Voltar para a lista de fóruns"
     },
-    "backButton": "Voltar aos fóruns",
+    "backButton": "Voltar para o fórum",
     "authorPrefix": "Por",
-    "defaultAuthor": "Comunidade Acuario",
+    "defaultAuthor": "Comunidade Aquário",
     "messageCountSuffix": "{{count}} mensagens",
     "topicAuthor": "Autor do tópico",
     "repliesTitle": "Respostas ({{count}})",
+    "unknownDate": "Data Desconhecida",
     "chat": {
+      "unknownUser": "Desconhecido",
+      "noContent": "[Sem conteúdo]",
+      "sendOrSubscribeError": "Erro ao enviar mensagem ou assinar: {{error}}",
+      "notConnectedError": "Não conectado ao chat. Tente recarregar a página.",
+      "emptyMessageError": "Você não pode enviar uma mensagem vazia.",
+      "noMessages": "Seja o primeiro a enviar uma mensagem.",
+      "new_message_from": "Nova mensagem de {{username}}",
       "connecting_chat": "Conectando ao chat...",
       "connected": "Chat conectado.",
-      "connectionError": "Erro de conexão ao chat",
-      "noMessages": "Seja o primeiro a enviar uma mensagem.",
+      "connectionError": "Erro de conexão do chat",
       "messagePlaceholder": "Digite sua mensagem aqui...",
       "sendButton": "Enviar",
-      "notConnectedError": "Você não está conectado ao chat. Tente novamente.",
       "loginToParticipate": "Faça login para participar do chat.",
-      "loginLink": "Fazer login"
+      "loginLink": "Entrar",
+      "newMessagesToast": "{{count}} novas mensagens no fórum",
+      "error": {
+        "missingTokenOrId": "Token JWT ou ID do fórum ausente para o chat.",
+        "stomp": "Erro de conexão STOMP: {{message}}",
+        "websocket": "Erro de WebSocket.",
+        "sendMessageFailed": "Falha ao enviar mensagem.",
+        "notConnectedOrEmpty": "Não conectado ao chat ou mensagem vazia."
+      }
+    },
+    "subscription": {
+      "subscribe": "Assinar",
+      "subscribed": "Assinado",
+      "loginRequired": "Você deve fazer login para assinar ou cancelar a assinatura.",
+      "toggleError": "Erro ao alternar assinatura: {{error}}"
     }
   },
   "titles": {
     "pageTitle": "Fóruns",
     "cardTitle": "Tópicos do Fórum",
-    "cardDescription": "Explore conversas recentes da comunidade.",
+    "cardTitlePrefix": "Título",
+    "cardDescription": "Explore as conversas recentes da comunidade.",
     "authorPrefix": "Por",
-    "defaultAuthor": "Comunidade Acuario",
+    "defaultAuthor": "Comunidade Aquário",
     "defaultMessageCount": "0 mensagens",
     "noForums": "Nenhum Fórum Criado",
-    "loadingError": "Erro ao carregar fóruns:",
-    "createForoButton": "Criar Fórum"
+    "loadingError": "Erro ao carregar os fóruns:",
+    "createForoButton": "Criar Fórum",
+    "forumPageTitle": "Fórum de Discussão",
+    "messageCountSuffix": "{{count}} mensagens",
+    "loadings": "Carregando fóruns..."
   },
   "create": {
     "title": "Criar Novo Fórum",
     "pageTitle": "Criar Novo Fórum",
     "description": "Crie um novo tópico de discussão para a comunidade.",
     "tituloLabel": "Título do Fórum",
-    "tituloPlaceholder": "Ex: Dúvidas sobre Aquários de Água Doce",
+    "tituloPlaceholder": "Ex: Perguntas sobre Aquários de Água Doce",
     "descripcionLabel": "Descrição",
     "descripcionPlaceholder": "Descreva o propósito do seu fórum...",
     "submitButton": "Criar Fórum",
-    "validationError": "Por favor, preencha título e descrição.",
+    "validationError": "Por favor, preencha todos os campos (título e descrição).",
     "success": "Fórum criado com sucesso.",
-    "error": "Erro ao criar fórum:"
+    "error": "Erro ao criar o fórum:"
+  },
+  "forumServiceErrors": {
+    "loadForumsGenericError": "Erro genérico ao carregar os fóruns.",
+    "loadForumGenericError": "Erro genérico ao carregar o fórum.",
+    "loadMessagesGenericError": "Erro genérico ao carregar as mensagens.",
+    "loadSubscribersGenericError": "Erro genérico ao carregar os assinantes.",
+    "noAuthToken": "Nenhum token de autenticação disponível para criar um fórum.",
+    "createForumGenericError": "Erro genérico ao criar o fórum.",
+    "noAuthTokenSubscribe": "Token de autenticação necessário para assinar um fórum.",
+    "subscribeUnauthorized": "Não autorizado para assinar. Token inválido ou expirado.",
+    "forumNotFoundSubscribe": "Fórum não encontrado ao tentar assinar.",
+    "subscribeUnknownError": "Erro desconhecido ao tentar assinar o fórum.",
+    "subscribeGenericError": "Erro genérico ao assinar o fórum.",
+    "unsubscribeGenericError": "Erro genérico ao cancelar a assinatura do fórum.",
+    "unsubscribeUnknownError": "Erro desconhecido ao tentar cancelar a assinatura do fórum."
+  },
+  "notifications": {
+    "error": {
+      "missingToken": "Token JWT ausente para subscrever notificações.",
+      "stomp": "Erro de conexão STOMP em notificações.",
+      "websocket": "Erro de WebSocket em notificações."
+    },
+    "noText": "[Sem texto de notificação]",
+    "list": {
+      "title": "Notificações",
+      "noNotifications": "Nenhuma notificação",
+      "checkBackLater": "Volte mais tarde para novas atualizações.",
+      "viewForum": "Ver fórum",
+      "close": "Fechar"
+    }
+  },
+  "connection": {
+    "error": {
+      "missingToken": "Token de autenticação não encontrado para a conexão WebSocket.",
+      "stomp": "Erro de conexão STOMP: {{message}}",
+      "websocket": "Erro de conexão WebSocket."
+    }
   }
 }

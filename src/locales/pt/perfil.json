@@ -3,12 +3,12 @@
     "competencies": {
       "title": "Competências",
       "add_button": "Adicionar Competência",
-      "no_registered": "Nenhuma competência registrada.",
+      "no_registered": "Nenhuma competência registada.",
       "modal": {
         "title": "Adicionar Competências",
-        "search_placeholder": "Buscar competência por nome",
+        "search_placeholder": "Procurar competência por nome",
         "filter_placeholder": "Filtrar por tipo",
-        "save_button": "Salvar",
+        "save_button": "Guardar",
         "no_competencies_found": "Nenhuma competência encontrada.",
         "success_message": "Competências adicionadas com sucesso.",
         "error_loading": "Erro ao carregar competências.",
@@ -16,32 +16,40 @@
       }
     },
     "requests": {
-      "title": "Requisições para ESCO-GPT",
+      "title": "Pedidos ESCO-GPT",
       "no_history": "Nenhum histórico disponível.",
       "model": "Modelo",
       "results": "Resultados",
       "time": "Tempo",
-      "avg_distance": "Média. Distância"
+      "avg_distance": "Distância Média"
     },
     "forums": {
       "title": "Fóruns Subscritos",
-      "no_subscribed": "Você não está subscrito em nenhum fórum ainda.",
+      "no_subscribed": "Ainda não subscreveu nenhum fórum.",
       "last_update": "Última atualização"
     },
     "general": {
-      "email_label": "E-mail",
+      "email_label": "Email",
       "role_label": "Função",
-      "loading_user_data": "Carregando dados do usuário...",
+      "loading_user_data": "A carregar dados do utilizador...",
       "unknown_error": "Erro desconhecido",
-      "error_updating_profile": "Erro ao atualizar o perfil:"
+      "error_updating_profile": "Erro ao atualizar perfil:"
     },
     "suggestions":{
       "title": "Ocupações Sugeridas",
-       "none": "Não existem ocupações sugeridas"
+      "none": "Não existem Ocupações sugeridas",
+      "iscoPrefix": "ISCO"
     }
   },
   "roles": {
     "administrador": "Administrador",
-    "USER": "Usuário"
+    "USER": "Utilizador"
+  },
+  "datosService": {
+    "tokenNotAvailable": "Token não disponível. O utilizador não está autenticado.",
+    "fetchProfileGenericError": "Erro genérico ao obter o perfil do utilizador.",
+    "fetchProfileUnexpectedResponse": "Resposta inesperada do servidor ao obter o perfil.",
+    "fetchAllUsersGenericError": "Erro genérico ao obter todos os utilizadores.",
+    "fetchUserByIdGenericError": "Erro genérico ao obter o utilizador por ID."
   }
 }

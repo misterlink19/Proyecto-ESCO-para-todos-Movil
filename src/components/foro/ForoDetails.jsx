@@ -1,6 +1,5 @@
 // src/components/foro/ForoDetails.jsx
-
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import {
   IonPage,
@@ -8,16 +7,21 @@ import {
   IonSpinner,
   IonToast,
   IonButton,
+  IonAlert,
 } from "@ionic/react";
-import { getForo, getMensajes } from "@/services/foro-service";
+import {
+  getForo,
+  getMensajes,
+  subscribeToForo, 
+  getSuscriptores,
+} from "@/services/foro-service";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import useForumChat from "@/hooks/useForumChat";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next"; 
 import { useAuth } from "@/contexts/AuthContext";
 
 import ForoHeaderDetails from "./ForoHeaderDetails";
-import ChatStatus from "./ChatStatus";
 import MessagesList from "./MessagesList";
 import ChatInput from "./ChatInput";
 
@@ -27,12 +31,14 @@ const ForoDetails = () => {
   const { id } = useParams();
   const { user, token } = useAuth();
   const currentUserName = user?.nombre;
+  const currentUserEmail = user?.email;
 
   const [foro, setForo] = useState(null);
   const [historicalMessages, setHistoricalMessages] = useState([]);
   const [loadingInitialData, setLoadingInitialData] = useState(true);
   const [error, setError] = useState(null);
   const [messageInput, setMessageInput] = useState("");
+  const [hasSubscribed, setHasSubscribed] = useState(false); 
 
   const {
     isConnected,
@@ -42,48 +48,72 @@ const ForoDetails = () => {
     sendMessage,
   } = useForumChat(id, token);
 
-  const messagesEndRef = useRef(null);
+  const [showBanner, setShowBanner] = useState(false);
+  const [bannerText, setBannerText] = useState("");
 
-  // Carga inicial: obtener foro y mensajes históricos
+  // ─── CARGA INICIAL ─────────────────────────────────────────────────────────────
   useEffect(() => {
     const loadData = async () => {
       try {
         setLoadingInitialData(true);
         const fetchedForo = await getForo(id);
         const fetchedHistorical = await getMensajes(id);
+        let suscriptores = [];
+        try {
+          // Obtener suscriptores para determinar el estado inicial del toggle
+          suscriptores = await getSuscriptores(id);
+        } catch (susError) {
+          suscriptores = [];
+          console.error("Error al cargar suscriptores:", susError); 
+        }
+        // Verificar si el usuario actual ya está suscrito
+        const yaSuscrito = suscriptores.some(
+          (u) => u.email === currentUserEmail
+        );
+        setHasSubscribed(yaSuscrito); // Actualiza el estado de suscripción
         setForo(fetchedForo);
         setHistoricalMessages(fetchedHistorical);
       } catch (err) {
-        console.error("Error al cargar detalles:", err);
         setError(err.message);
       } finally {
         setLoadingInitialData(false);
       }
     };
     loadData();
-  }, [id]);
+  }, [id, currentUserEmail]);
+  // ────────────────────────────────────────────────────────────────────────────────
 
-  // Mapear mensajes históricos
+  // Mapear mensajes históricos …
   const mappedHistorical = historicalMessages.map((m) => ({
-    username: m.nombre || "Desconocido",
-    content: m.content || "[Sin contenido]",
+    username: m.nombre || t("details.chat.unknownUser"),
+    content: m.content || t("details.chat.noContent"),
     timestamp: m.fechaEnvio ? new Date(m.fechaEnvio) : new Date(),
   }));
 
-  // Mapear mensajes en tiempo real (STOMP)
-  const mappedLive = forumMessages.map((m) => ({
-    username: m.username || "Desconocido",
-    content: m.content || "[Sin contenido]",
-    // Aquí usamos el Date real que nos envió useForumChat en timestampRaw:
-    timestamp: m.timestampRaw instanceof Date ? m.timestampRaw : new Date(),
-  }));
+  // Mapear mensajes en vivo (STOMP)
+  const mappedLive = forumMessages.map((m) => {
+    let rawDate;
+    if (m.timestampRaw instanceof Date) {
+      rawDate = m.timestampRaw;
+    } else if (typeof m.timestampRaw === "string") {
+      rawDate = new Date(m.timestampRaw);
+      if (isNaN(rawDate.getTime())) {
+        rawDate = new Date();
+      }
+    } else {
+      rawDate = new Date();
+    }
+    return {
+      username: m.username || t("details.chat.unknownUser"),
+      content: m.content || t("details.chat.noContent"),
+      timestamp: rawDate,
+    };
+  });
 
-  // Mezclar y ordenar todos los mensajes por fecha ascendente
+  // Combinar todos los mensajes (antiguos + nuevos) y ordenarlos
   const allMessages = [...mappedHistorical, ...mappedLive].sort(
     (a, b) => a.timestamp.getTime() - b.timestamp.getTime()
   );
-
-  // Construir formattedMessages con timestampRaw y timestamp formateado
   const formattedMessages = allMessages.map((msg) => ({
     username: msg.username,
     content: msg.content,
@@ -91,68 +121,59 @@ const ForoDetails = () => {
     timestamp: msg.timestamp.toLocaleString("es-ES"),
   }));
 
-  // Enviar mensaje al chat
-  const handleSendMessage = () => {
-    if (messageInput.trim() && isConnected) {
-      sendMessage(messageInput.trim(), currentUserName || "Desconocido");
-      setMessageInput("");
-    } else if (!isConnected) {
-      setError(t("details.chat.notConnectedError"));
-    }
-  };
-
-  // Notificaciones privadas (toasts)
-  const [showNotificationToast, setShowNotificationToast] = useState(false);
-  const [notificationToastMessage, setNotificationToastMessage] = useState("");
-
-  // Estado para agrupar notificaciones en un intervalo de 3 segundos:
-  const [groupedToast, setGroupedToast] = useState({
-    count: 0,
-    timeoutId: null,
-  });
-
+  // ─── Efecto para “nuevo mensaje” ───────────────────────────────────────────────
   useEffect(() => {
     if (notifications.length === 0) return;
 
-    // Cada vez que llegue una notificación nueva:
-    if (groupedToast.timeoutId) {
-      // Ya estamos en período de agrupación: solo incrementamos el contador
-      clearTimeout(groupedToast.timeoutId);
-      setGroupedToast((prev) => ({
-        count: prev.count + 1,
-        timeoutId: prev.timeoutId,
-      }));
-    } else {
-      // Primera notificación que llega; iniciamos contador 1 y programamos el timeout
-      setGroupedToast({ count: 1, timeoutId: null });
-    }
+    const lastNotif = notifications[notifications.length - 1];
+    setBannerText(lastNotif.text);
 
-    // Siempre (re)programamos un timeout de 3 segundos para “emitir” la notificación final
-    const newTimeoutId = setTimeout(() => {
-      const total = groupedToast.count > 0 ? groupedToast.count : 1;
-      // Podemos personalizar el texto: “X mensajes nuevos en este foro”
-      const toastText =
-        total === 1
-          ? notifications[notifications.length - 1] // último texto
-          : `${total} mensajes nuevos en el foro`;
+    setShowBanner(true);
 
-      setNotificationToastMessage(toastText);
-      setShowNotificationToast(true);
-      // Reiniciamos el groupedToast a 0
-      setGroupedToast({ count: 0, timeoutId: null });
-    }, 3000);
+    const timeoutId = setTimeout(() => {
+      setShowBanner(false);
+    }, 4000);
 
-    // Guardamos ese nuevo timeoutId en el estado
-    setGroupedToast((prev) => ({
-      count: prev.count,
-      timeoutId: newTimeoutId,
-    }));
-
-    // Limpiar si cambia `notifications`
-    return () => clearTimeout(newTimeoutId);
+    return () => clearTimeout(timeoutId);
   }, [notifications]);
 
-  // Estados de carga / error antes de renderizar el contenido
+  // ─── Enviar mensaje ───────────────────────────────────────────────────────────
+  const handleSendMessage = useCallback(async () => {
+    if (messageInput.trim() && isConnected) {
+      try {
+        // Si el usuario no está suscrito, suscríbelo automáticamente al enviar un mensaje
+        if (!hasSubscribed) {
+          await subscribeToForo(id);
+          setHasSubscribed(true); // Actualiza el estado de suscripción
+        }
+        sendMessage(
+          messageInput.trim(),
+          currentUserName || t("details.chat.unknownUser")
+        );
+        setMessageInput("");
+      } catch (err) {
+        console.error("[ForoDetails] Error al enviar mensaje:", err);
+        setError(
+          t("details.chat.sendOrSubscribeError", { error: err.message })
+        );
+      }
+    } else if (!isConnected) {
+      setError(t("details.chat.notConnectedError"));
+    } else {
+      setError(t("details.chat.emptyMessageError"));
+    }
+  }, [
+    messageInput,
+    isConnected,
+    hasSubscribed,
+    id,
+    currentUserName,
+    sendMessage,
+    t,
+  ]);
+  // ────────────────────────────────────────────────────────────────────────────────
+
+  // ─── Estados de carga / error antes de renderizar ────────────────────────────────
   if (!foro && !loadingInitialData && !error) {
     return (
       <IonPage>
@@ -164,7 +185,10 @@ const ForoDetails = () => {
             </h1>
             <p className="mb-4">{t("details.notFound.message")}</p>
             <Link to="/foro">
-              <IonButton>{t("details.notFound.button")}</IonButton>
+              {/* Usar un botón HTML con estilos Tailwind */}
+              <button className="!bg-blue-600 !text-white !py-2 !px-4 !rounded-md hover:!bg-blue-700 !transition-colors">
+                {t("details.notFound.button")}
+              </button>
             </Link>
           </div>
           <Footer />
@@ -172,7 +196,6 @@ const ForoDetails = () => {
       </IonPage>
     );
   }
-
   if (loadingInitialData) {
     return (
       <IonPage>
@@ -183,7 +206,6 @@ const ForoDetails = () => {
       </IonPage>
     );
   }
-
   if (error) {
     return (
       <IonPage>
@@ -194,7 +216,10 @@ const ForoDetails = () => {
               {t("details.error.prefix")} {error}
             </p>
             <Link to="/foro">
-              <IonButton>{t("details.error.button")}</IonButton>
+              {/* Usar un botón HTML con estilos Tailwind */}
+              <button className="!bg-blue-600 !text-white !py-2 !px-4 !rounded-md hover:!bg-blue-700 !transition-colors">
+                {t("details.error.button")}
+              </button>
             </Link>
           </div>
           <Footer />
@@ -203,7 +228,7 @@ const ForoDetails = () => {
     );
   }
 
-  // Render cuando ya tenemos el foro y los mensajes
+  // ─── Render final (Foro + Mensajes + Chat Input) ───────────────────────────────
   return (
     <IonPage>
       <IonContent fullscreen className="ion-padding">
@@ -214,17 +239,24 @@ const ForoDetails = () => {
           <ForoHeaderDetails
             foro={foro}
             messageCount={formattedMessages.length}
-            t={t}
+            hasSubscribed={hasSubscribed} 
+            setHasSubscribed={setHasSubscribed}
           />
 
-          {/* Estado del chat */}
-          {/* <ChatStatus isConnected={isConnected} chatError={chatError} t={t} /> */}
+          {/* Aquí mostramos un pequeño banner/toast si `showBanner` es true */}
+          <IonToast
+            isOpen={showBanner}
+            message={bannerText}
+            duration={3000}
+            color="tertiary"
+            position="top"
+            onDidDismiss={() => setShowBanner(false)}
+          />
 
-          {/* Lista de mensajes */}
+          {/* Lista de mensajes en un container con scroll */}
           <MessagesList
             messages={formattedMessages}
             currentUserName={currentUserName}
-            messagesEndRef={messagesEndRef}
             emptyText={t("details.chat.noMessages")}
           />
 
@@ -238,15 +270,6 @@ const ForoDetails = () => {
             t={t}
           />
         </div>
-
-        <IonToast
-          isOpen={showNotificationToast}
-          message={notificationToastMessage}
-          duration={3000}
-          color="tertiary"
-          onDidDismiss={() => setShowNotificationToast(false)}
-          position="top"
-        />
 
         <Footer />
       </IonContent>

@@ -1,12 +1,11 @@
 // src/pages/public/foro/crear/page.jsx
-
 import CrearForo from "@/components/foro/crearForo";
 import { IonPage, IonContent, IonButtons, IonIcon, IonButton } from "@ionic/react"; 
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import Header from "@/components/header"; // Tu componente Header
-import Footer from "@/components/footer"; // Tu componente Footer
+import Header from "@/components/header";
+import Footer from "@/components/footer"; 
 
 
 const CrearForoPage = () => {
@@ -15,13 +14,12 @@ const CrearForoPage = () => {
 
   return (
     <IonPage>
-      {/* Eliminado IonHeader aquí */}
       <IonContent fullscreen>
-        <Header /> {/* Tu componente Header */}
+        <Header /> 
         <div className="container mx-auto px-4 py-8 flex justify-center items-center min-h-[calc(100vh-200px)]">
           <CrearForo />
         </div>
-        <Footer /> {/* Tu componente Footer */}
+        <Footer /> 
       </IonContent>
     </IonPage>
   );

@@ -12,6 +12,14 @@
     "createAccountLink": "Criar conta",
     "loadingMessage": "A iniciar sessão...",
     "genericLoginError": "Erro ao iniciar sessão. Por favor, tente novamente.",
-    "unexpectedError": "Ocorreu um erro inesperado. Tente novamente mais tarde."
+    "unexpectedError": "Ocorreu um erro inesperado. Tente novamente mais tarde.",
+    "emailRequired": "O e-mail não pode estar vazio.",
+    "invalidEmailFormat": "Por favor, insira um formato de e-mail válido.",
+    "passwordRequired": "A palavra-passe não pode estar vazia."
+  },
+  "authService": {                                            
+    "registerGenericError": "Erro genérico ao registar o utilizador.",
+    "loginGenericError": "Erro genérico ao iniciar sessão.",
+    "loginUnexpectedResponse": "Resposta inesperada do servidor ao iniciar sessão."
   }
 }

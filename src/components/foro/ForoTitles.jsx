@@ -36,14 +36,16 @@ const ForoTitles = () => {
             try {
               const mensajes = await getMensajes(foro.id);
               countsObj[foro.id] = mensajes.length;
-            } catch {
+            } catch (err) {
+              // No es necesario loggear errores de conteo de mensajes individualmente,
+              // ya que es común que un foro no tenga mensajes. Asignamos 0.
               countsObj[foro.id] = 0;
             }
           })
         );
         setMensajeCounts(countsObj);
       } catch (err) {
-        console.error("Error al cargar los foros:", err);
+        console.error("Error al cargar los foros:", err); 
         setError(err.message);
       } finally {
         setLoading(false);
@@ -56,7 +58,7 @@ const ForoTitles = () => {
     return (
       <div className="text-center py-8">
         <IonSpinner name="lines-small" />
-        <p>{t("titles.loading")}</p>
+        <p>{t("titles.loadings")}</p>
       </div>
     );
   }
@@ -87,12 +89,12 @@ const ForoTitles = () => {
           <Link to="/foro/crear">
             <button
               className="
-                !bg-gradient-to-r !from-[#00a19a] !to-[#008f85] 
-                !text-white 
-                !py-3 !px-6 
-                !rounded-full 
-                !shadow-md 
-                hover:!shadow-lg 
+                !bg-gradient-to-r !from-[#00a19a] !to-[#008f85]
+                !text-white
+                !py-3 !px-6
+                !rounded-full
+                !shadow-md
+                hover:!shadow-lg
                 transition-shadow
               "
             >
@@ -125,7 +127,7 @@ const ForoTitles = () => {
                     <p className="text-sm !text-gray-500 dark:!text-gray-400">
                       {t("titles.authorPrefix")}{" "}
                       <span className="font-semibold">
-                        {foro.autor?.nombre || "Desconocido"}
+                        {foro.autor?.nombre || t("titles.defaultAuthor")}
                       </span>{" "}
                       {" • "}
                       {foro.fechaCreacion
@@ -134,16 +136,15 @@ const ForoTitles = () => {
                           ).toLocaleDateString("es-ES")
                         : foro.lastUpdate
                         ? new Date(foro.lastUpdate).toLocaleDateString("es-ES")
-                        : "Fecha Desconocida"}
+                        : t("details.unknownDate")}{" "}
                     </p>
                   </div>
                   <div className="flex items-center space-x-4 text-sm !text-gray-500 dark:!text-gray-400">
                     <div className="flex items-center">
                       <MessageCircle className="mr-1 h-4 w-4" />{" "}
                       <span>
-                        {typeof mensajeCounts[foro.id] === "number"
-                          ? mensajeCounts[foro.id]
-                          : 0}
+                        {/* CORREGIDO: Uso de t() para el sufijo del contador de mensajes */}
+                        {t("titles.messageCountSuffix", { count: typeof mensajeCounts[foro.id] === "number" ? mensajeCounts[foro.id] : 0 })}
                       </span>
                     </div>
                   </div>

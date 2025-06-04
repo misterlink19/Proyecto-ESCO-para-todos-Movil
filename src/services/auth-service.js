@@ -1,13 +1,18 @@
-// src/services/authService.js
+// src/services/auth-service.js
 
 // Importa API_BASE_URL del archivo de configuración global
-import { API_BASE_URL } from '../config';
+import { API_BASE_URL } from "../config";
 
-const TOKEN_KEY = 'authToken';
-const USER_DATA_KEY = 'userData'; 
+const TOKEN_KEY = "authToken";
+const USER_DATA_KEY = "userData";
+
+const AUTH_ERROR_MESSAGES = {
+  REGISTER_GENERIC_ERROR: "authService.registerGenericError",
+  LOGIN_GENERIC_ERROR: "authService.loginGenericError",
+  LOGIN_UNEXPECTED_RESPONSE: "authService.loginUnexpectedResponse",
+};
 
 export const AuthService = {
-
   // --- Funciones para interactuar con sessionStorage ---
   setToken: (token) => {
     sessionStorage.setItem(TOKEN_KEY, token);
@@ -16,7 +21,6 @@ export const AuthService = {
   getToken: () => {
     return sessionStorage.getItem(TOKEN_KEY);
   },
-
 
   setUserData: (userData) => {
     sessionStorage.setItem(USER_DATA_KEY, JSON.stringify(userData));
@@ -41,84 +45,95 @@ export const AuthService = {
   register: async (user) => {
     try {
       const response = await fetch(`${API_BASE_URL}/auth/register`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(user),
       });
 
-      const contentType = response.headers.get('content-type');
+      const contentType = response.headers.get("content-type");
       const rawBody = await response.text();
 
       if (!response.ok) {
-        let errorMessage = `Error de registro: ${response.status}`;
+        let errorMessage = AUTH_ERROR_MESSAGES.REGISTER_GENERIC_ERROR; // Mensaje genérico por defecto
+        let backendMessage = null;
+
         try {
-          if (contentType && contentType.includes('application/json')) {
+          if (contentType && contentType.includes("application/json")) {
             const json = JSON.parse(rawBody);
-            errorMessage = json.message || errorMessage;
+            backendMessage = json.message || json.error;
           } else {
-            errorMessage = rawBody || errorMessage;
+            backendMessage = rawBody;
           }
-        } catch {
-          errorMessage = rawBody || errorMessage;
+        } catch (parseError) {
+          // Si falla el parseo, usamos rawBody como fallback o simplemente la clave genérica
+          backendMessage = rawBody;
         }
-        throw new Error(errorMessage);
+
+        // Priorizamos el mensaje del backend si está disponible y es adecuado para mostrar
+        // De lo contrario, usamos nuestra clave predefinida para la traducción
+        throw new Error(backendMessage || errorMessage);
       }
 
-      // El registro devuelve un CrearUsuarioResponse
-      if (contentType && contentType.includes('application/json')) {
+      if (contentType && contentType.includes("application/json")) {
         const userData = JSON.parse(rawBody);
         return userData;
       } else {
-        return rawBody;
+        // Si el backend no devuelve JSON para una respuesta exitosa, es un escenario inesperado
+        // Esto podría indicar un error en la respuesta de éxito del backend
+        throw new Error(AUTH_ERROR_MESSAGES.REGISTER_GENERIC_ERROR);
       }
-
     } catch (error) {
-      console.error('Error al registrar al usuario:', error);
-      throw error;
+      console.error("Error al registrar al usuario:", error);
+      // Si el mensaje de error ya es una clave de traducción de un lanzamiento anterior, lo relanzamos.
+      // De lo contrario, lanzamos una clave de error genérica para el registro.
+      if (Object.values(AUTH_ERROR_MESSAGES).includes(error.message)) {
+        throw error;
+      }
+      throw new Error(AUTH_ERROR_MESSAGES.REGISTER_GENERIC_ERROR);
     }
   },
-
-  // Función de Login: ajustada para manejar la respuesta del backend
   login: async (email, password) => {
     try {
       const response = await fetch(`${API_BASE_URL}/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
 
-      const contentType = response.headers.get('content-type');
+      const contentType = response.headers.get("content-type");
       const rawBody = await response.text();
 
       if (!response.ok) {
-        let errorMessage = `Error de inicio de sesión: ${response.status}`;
+        let backendMessage = null;
+
         try {
-          if (contentType && contentType.includes('application/json')) {
+          if (contentType && contentType.includes("application/json")) {
             const json = JSON.parse(rawBody);
-            errorMessage = json.message || errorMessage;
+            backendMessage = json.message || json.error;
           } else {
-            errorMessage = rawBody || errorMessage;
+            backendMessage = rawBody;
           }
-        } catch {
-          errorMessage = rawBody || errorMessage;
+        } catch (parseError) {
+          backendMessage = rawBody;
         }
-        throw new Error(errorMessage);
+
+        throw new Error(
+          backendMessage || AUTH_ERROR_MESSAGES.LOGIN_GENERIC_ERROR
+        );
       }
 
-        // El login exitoso ahora devuelve un JSON con 'token' y 'usuario'
-      if (contentType && contentType.includes('application/json')) {
+      if (contentType && contentType.includes("application/json")) {
         const data = JSON.parse(rawBody);
-        if (data.token && data.usuario) { 
+        if (data.token && data.usuario) {
           AuthService.setToken(data.token);
           AuthService.setUserData(data.usuario);
         }
         return data;
       } else {
-        throw new Error('Respuesta inesperada del servidor al iniciar sesión.');
+        throw new Error(AUTH_ERROR_MESSAGES.LOGIN_UNEXPECTED_RESPONSE);
       }
-
     } catch (error) {
-      console.error('Error al iniciar sesión:', error);
+      console.error("Error al iniciar sesión en AuthService:", error);
       throw error;
     }
   },

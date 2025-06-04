@@ -9,8 +9,8 @@
     "logout": "Cerrar sesión",
     "user": "Usuario",
     "edit_profile": "Editar Perfil",
-     "view_profile": "Ver Perfil",
-     "usuarios":"Users"
+    "view_profile": "Ver Perfil",
+    "usuarios": "Users"
   },
   "language": {
     "es_short": "ES",
@@ -45,5 +45,10 @@
       { "name": "Política de Cookies", "href": "/cookies" }
     ],
     "copyright": "ESCO para todos. Todos los derechos reservados."
+  },
+  "authContext": {                             
+    "providerError": "useAuth debe ser utilizado dentro de un AuthProvider",
+    "initialLoadingMessage": "Cargando sesión inicial...",
+    "defaultUser": "Usuario"
   }
 }

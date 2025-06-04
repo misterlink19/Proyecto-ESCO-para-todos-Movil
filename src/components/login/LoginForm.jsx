@@ -1,6 +1,6 @@
 // src/components/LoginForm.jsx
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,31 +20,68 @@ import { useTranslation } from "react-i18next";
 const LoginForm = () => {
   const { t } = useTranslation("login");
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  // Función de validación de email simple
+  const validateEmail = (email) => {
+    return /\S+@\S+\.\S+/.test(email);
+  };
+
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault(); // Crucial para evitar la recarga de la página
+
     setLoading(true);
     setError(null); // Limpiar errores anteriores
 
-    console.log("Login attempt with:", { email, password });
-    
+    // Validación frontend: Email vacío o formato incorrecto
+    if (!email.trim()) {
+      setError(t("loginForm.emailRequired"));
+      setLoading(false);
+      return;
+    }
+    if (!validateEmail(email)) {
+      setError(t("loginForm.invalidEmailFormat"));
+      setLoading(false);
+      return;
+    }
+
+    // Validación frontend: Contraseña vacía
+    if (!password) {
+      setError(t("loginForm.passwordRequired"));
+      setLoading(false);
+      return;
+    }
+
     try {
-      const result = await login(email, password);
-      if (!result || !result.token) {
-        throw new Error(t("loginForm.invalidCredentials"));
-      }
-      console.log("Login exitoso, redirigiendo...");
-      navigate("/", { replace: true });
+      // Intenta iniciar sesión usando el método del AuthContext
+      await login(email, password);
+      // Si el login es exitoso, redirige al usuario a la página de origen o a la principal
+      const from = location.state?.from || "/";
+      navigate(from, { replace: true });
     } catch (err) {
-      const fallback = t("loginForm.genericLoginError");
-      console.error("Error en el componente LoginForm:", err.message);
-      setError(err?.message || fallback);
+      // Si hay un error durante el login (por ejemplo, credenciales incorrectas)
+      // Ahora, `err.message` contendrá el mensaje exacto del backend
+      // (ej. "Correo electrónico o contraseña incorrectos.")
+      console.error("Error al intentar iniciar sesión:", err); // Útil para depuración
+
+      let displayMessage = t("loginForm.genericLoginError"); // Mensaje de error genérico como fallback
+
+      if (err instanceof Error) {
+        // Intentamos traducir el mensaje que viene en `err.message`.
+        // Si no se encuentra una clave de traducción para `err.message`,
+        // `t()` devolverá el propio `err.message` como valor por defecto.
+        // Esto es ideal porque `err.message` ya tiene el texto del backend.
+        displayMessage = t(err.message, { defaultValue: err.message });
+      }
+      
+      setError(displayMessage);
     } finally {
+      // Independientemente del resultado, desactiva el estado de carga
       setLoading(false);
     }
   };
@@ -65,11 +102,10 @@ const LoginForm = () => {
             <Label htmlFor="email">{t("loginForm.emailLabel")}</Label>
             <Input
               id="email"
-              type="email"
+              type="text"
               placeholder={t("loginForm.emailPlaceholder")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required
             />
           </div>
           <div className="space-y-2">
@@ -87,7 +123,6 @@ const LoginForm = () => {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              required
             />
           </div>
           {/* Mostrar el error dinámicamente */}

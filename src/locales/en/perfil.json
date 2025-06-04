@@ -37,11 +37,19 @@
     },
     "suggestions":{
       "title": "Suggested Occupations",
-      "none": "No suggested occupations exist"
+      "none": "No suggested Occupations exist",
+      "iscoPrefix": "ISCO" 
     }
   },
   "roles": {
     "administrador": "Administrator",
-    "User": "User"
+    "USER": "User"
+  },
+  "datosService": {
+    "tokenNotAvailable": "Token not available. User is not authenticated.",
+    "fetchProfileGenericError": "Generic error fetching user profile.",
+    "fetchProfileUnexpectedResponse": "Unexpected server response when fetching profile.",
+    "fetchAllUsersGenericError": "Generic error fetching all users.",
+    "fetchUserByIdGenericError": "Generic error fetching user by ID."
   }
 }

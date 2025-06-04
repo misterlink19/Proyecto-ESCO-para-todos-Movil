@@ -1,88 +1,124 @@
-// src/services/DatosService.js 
+// src/services/DatosService.js
 import { API_BASE_URL } from '../config'; 
-
-const TOKEN_KEY = 'authToken';
-const USER_DATA_KEY = 'userData'; 
-
 import { AuthService } from "./auth-service";
 
+// Define claves para mensajes de error comunes que pueden ser traducidos en el frontend.
+const DATOS_ERROR_MESSAGES = {
+    TOKEN_NOT_AVAILABLE: "datosService.tokenNotAvailable",
+    FETCH_PROFILE_GENERIC_ERROR: "datosService.fetchProfileGenericError",
+    FETCH_PROFILE_UNEXPECTED_RESPONSE: "datosService.fetchProfileUnexpectedResponse",
+    FETCH_ALL_USERS_GENERIC_ERROR: "datosService.fetchAllUsersGenericError",
+    FETCH_USER_BY_ID_GENERIC_ERROR: "datosService.fetchUserByIdGenericError",
+};
+
 export const DatosService = {
-  fetchUserProfile: async () => {
-    try {
-        const token = AuthService.getToken();
-        if (!token) {
-            throw new Error("Token no disponible. El usuario no está autenticado.");
-        }
-
-        const response = await fetch(`${API_BASE_URL}/datos`, { 
-            method: 'GET',
-            headers: {
-                'Authorization': `Bearer ${token}`
+    fetchUserProfile: async () => {
+        try {
+            const token = AuthService.getToken();
+            if (!token) {
+                throw new Error(DATOS_ERROR_MESSAGES.TOKEN_NOT_AVAILABLE);
             }
-        });
 
-        const contentType = response.headers.get('content-type');
-        const rawBody = await response.text();
-
-        if (!response.ok) {
-            let errorMessage = `Error al obtener el perfil: ${response.status}`;
-            try {
-                if (contentType && contentType.includes('application/json')) {
-                const json = JSON.parse(rawBody);
-                errorMessage = json.message || errorMessage;
-                } else {
-                errorMessage = rawBody || errorMessage;
+            const response = await fetch(`${API_BASE_URL}/datos`, { 
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`
                 }
-            } catch {
-                errorMessage = rawBody || errorMessage;
+            });
+
+            const contentType = response.headers.get('content-type');
+            const rawBody = await response.text();
+
+            if (!response.ok) {
+                let errorMessageKey = DATOS_ERROR_MESSAGES.FETCH_PROFILE_GENERIC_ERROR;
+                let backendMessage = null;
+
+                try {
+                    if (contentType && contentType.includes('application/json')) {
+                        const json = JSON.parse(rawBody);
+                        backendMessage = json.message || json.error;
+                    } else {
+                        backendMessage = rawBody;
+                    }
+                } catch (parseError) {
+                    backendMessage = rawBody;
+                }
+                
+                throw new Error(backendMessage || errorMessageKey);
             }
-            throw new Error(errorMessage);
-        }
 
-        if (contentType && contentType.includes('application/json')) {
-            const userData = JSON.parse(rawBody);
-            AuthService.setUserData(userData);
-            return userData;
-        } else {
-            throw new Error('Respuesta inesperada del servidor al obtener el perfil.');
-        }
+            if (contentType && contentType.includes('application/json')) {
+                const userData = JSON.parse(rawBody);
+                AuthService.setUserData(userData);
+                return userData;
+            } else {
+                throw new Error(DATOS_ERROR_MESSAGES.FETCH_PROFILE_UNEXPECTED_RESPONSE);
+            }
 
-    } catch (error) {
-        console.error('Error al recuperar el perfil del usuario:', error);
-        throw error;
+        } catch (error) {
+            console.error('Error al recuperar el perfil del usuario:', error);
+
+            if (Object.values(DATOS_ERROR_MESSAGES).includes(error.message)) {
+                throw error;
+            }
+            throw new Error(DATOS_ERROR_MESSAGES.FETCH_PROFILE_GENERIC_ERROR);
+        }
+    },
+    
+    fetchAllUsers : async () => {
+        try {
+            const token = AuthService.getToken();
+            if (!token) {
+                throw new Error(DATOS_ERROR_MESSAGES.TOKEN_NOT_AVAILABLE);
+            }
+
+            const response = await fetch(`${API_BASE_URL}/datos/usuarios`, { 
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.message || DATOS_ERROR_MESSAGES.FETCH_ALL_USERS_GENERIC_ERROR);
+            }
+            return response.json();
+        } catch (error) {
+            console.error('Error al obtener todos los usuarios:', error);
+            if (Object.values(DATOS_ERROR_MESSAGES).includes(error.message)) {
+                throw error;
+            }
+            throw new Error(DATOS_ERROR_MESSAGES.FETCH_ALL_USERS_GENERIC_ERROR);
+        }
+    },
+    
+    fetchUsuarioPorId: async (id) => {
+        try {
+            const token = AuthService.getToken();
+            if (!token) {
+                throw new Error(DATOS_ERROR_MESSAGES.TOKEN_NOT_AVAILABLE);
+            }
+
+            const response = await fetch(`${API_BASE_URL}/datos/${id}`, { 
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.message || DATOS_ERROR_MESSAGES.FETCH_USER_BY_ID_GENERIC_ERROR);
+            }
+            console.log(response); 
+            return response.json();
+        } catch (error) {
+            console.error('Error al obtener usuario por ID:', error);
+            if (Object.values(DATOS_ERROR_MESSAGES).includes(error.message)) {
+                throw error;
+            }
+            throw new Error(DATOS_ERROR_MESSAGES.FETCH_USER_BY_ID_GENERIC_ERROR);
+        }
     }
-  },
-  fetchAllUsers :  async () => {
-     const token = AuthService.getToken();
-    if (!token) {
-        throw new Error("Token no disponible. El usuario no está autenticado.");
-    }
-
-    const response = await fetch(`${API_BASE_URL}/datos/usuarios`, { 
-        method: 'GET',
-        headers: {
-            'Authorization': `Bearer ${token}`
-        }
-    });
-    if (!response.ok) throw new Error("No se pudieron obtener los usuarios");
-    return response.json();
-  },
-  fetchUsuarioPorId: async (id) => {
-    const token = AuthService.getToken();
-    if (!token) {
-        throw new Error("Token no disponible. El usuario no está autenticado.");
-    }
-
-    const response = await fetch(`${API_BASE_URL}/datos/${id}`, { 
-        method: 'GET',
-        headers: {
-            'Authorization': `Bearer ${token}`
-        }
-    });
-
-    if (!response.ok) throw new Error("No se pudo obtener el usuario");
-    console.log(response);
-    return response.json();
-}
-
 };

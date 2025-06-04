@@ -1,7 +1,7 @@
 {
   "loginForm": {
     "title": "Log in",
-    "description": "Sign in with your email and password",
+    "description": "Access with your email and password",
     "emailLabel": "Email",
     "emailPlaceholder": "name@example.com",
     "passwordLabel": "Password",
@@ -12,6 +12,14 @@
     "createAccountLink": "Create account",
     "loadingMessage": "Logging in...",
     "genericLoginError": "Error logging in. Please try again.",
-    "unexpectedError": "An unexpected error occurred. Please try again later."
+    "unexpectedError": "An unexpected error occurred. Please try again later.",
+    "emailRequired": "Email cannot be empty.",
+    "invalidEmailFormat": "Please enter a valid email format.",
+    "passwordRequired": "Password cannot be empty."
+  },
+  "authService": {                                            
+    "registerGenericError": "Generic error registering user.",
+    "loginGenericError": "Generic error logging in.",
+    "loginUnexpectedResponse": "Unexpected server response during login."
   }
 }

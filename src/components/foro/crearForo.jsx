@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { IonToast, IonSpinner } from "@ionic/react";
-import { createForo, subscribeToForo } from "@/services/foro-service"; // Importa ambas funciones
+import { createForo, subscribeToForo } from "@/services/foro-service";
 import { useTranslation } from "react-i18next";
-import { useAuth } from "@/contexts/AuthContext"; // Importa useAuth para obtener el token
+import { useAuth } from "@/contexts/AuthContext";
 
 const CrearForo = () => {
   const { t } = useTranslation('foros');

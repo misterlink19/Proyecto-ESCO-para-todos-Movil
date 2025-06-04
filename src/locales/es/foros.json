@@ -3,12 +3,12 @@
     "notFound": {
       "title": "Tema no encontrado",
       "message": "El tema que estás buscando no existe o ha sido eliminado.",
-      "button": "Volver al foro"
+      "button": "Volver al listado de foros"
     },
-    "loading": "Cargando...",
+    "loading": "Cargando foro...",
     "error": {
-      "prefix": "Error:",
-      "button": "Volver al foro"
+      "prefix": "Error al cargar el foro:",
+      "button": "Volver al listado de foros"
     },
     "backButton": "Volver al foro",
     "authorPrefix": "Por",
@@ -16,28 +16,52 @@
     "messageCountSuffix": "{{count}} mensajes",
     "topicAuthor": "Autor del tema",
     "repliesTitle": "Respuestas ({{count}})",
+    "unknownDate": "Fecha Desconocida",
     "chat": {
+      "unknownUser": "Desconocido",
+      "noContent": "[Sin contenido]",
+      "sendOrSubscribeError": "Error al enviar mensaje o suscribirse: {{error}}",
+      "notConnectedError": "No conectado al chat. Intenta recargar la página.",
+      "emptyMessageError": "No puedes enviar un mensaje vacío.",
+      "noMessages": "Sé el primero en enviar un mensaje.",
+      "new_message_from": "Nuevo mensaje de {{username}}",
       "connecting_chat": "Conectando al chat...",
       "connected": "Chat conectado.",
       "connectionError": "Error de conexión al chat",
-      "noMessages": "Sé el primero en enviar un mensaje.",
       "messagePlaceholder": "Escribe tu mensaje aquí...",
       "sendButton": "Enviar",
-      "notConnectedError": "No estás conectado al chat. Inténtalo de nuevo.",
       "loginToParticipate": "Inicia sesión para participar en el chat.",
-      "loginLink": "Iniciar sesión"
+      "loginLink": "Iniciar sesión",
+      "newMessagesToast": "{{count}} mensajes nuevos en el foro",
+      "error": {
+        "missingTokenOrId": "Faltan el token JWT o el ID del foro para el chat.",
+        "stomp": "Error de conexión STOMP: {{message}}",
+        "websocket": "Error de WebSocket.",
+        "sendMessageFailed": "No se pudo enviar el mensaje.",
+        "notConnectedOrEmpty": "No conectado al chat o mensaje vacío."
+      }
+    },
+    "subscription": {
+      "subscribe": "Suscribirse",
+      "subscribed": "Suscrito",
+      "loginRequired": "Debes iniciar sesión para suscribirte o desuscribirte.",
+      "toggleError": "Error al cambiar la suscripción: {{error}}"
     }
   },
   "titles": {
     "pageTitle": "Foros",
     "cardTitle": "Temas del foro",
+    "cardTitlePrefix": "Título",
     "cardDescription": "Explora las conversaciones recientes de la comunidad.",
     "authorPrefix": "Por",
     "defaultAuthor": "Comunidad Acuario",
     "defaultMessageCount": "0 mensajes",
     "noForums": "No hay Foros Creados",
     "loadingError": "Error al cargar los foros:",
-    "createForoButton": "Crear Foro"
+    "createForoButton": "Crear Foro",
+    "forumPageTitle": "Foro de Discusión",
+    "messageCountSuffix": "{{count}} mensajes",
+    "loadings": "Cargando foros..."
   },
   "create": {
     "title": "Crear Nuevo Foro",
@@ -51,5 +75,42 @@
     "validationError": "Por favor, completa todos los campos (título y descripción).",
     "success": "Foro creado con éxito.",
     "error": "Error al crear el foro:"
+  },
+  "forumServiceErrors": {
+    "loadForumsGenericError": "Error genérico al cargar los foros.",
+    "loadForumGenericError": "Error genérico al cargar el foro.",
+    "loadMessagesGenericError": "Error genérico al cargar los mensajes.",
+    "loadSubscribersGenericError": "Error genérico al cargar los suscriptores.",
+    "noAuthToken": "No hay token de autenticación disponible para crear un foro.",
+    "createForumGenericError": "Error genérico al crear el foro.",
+    "noAuthTokenSubscribe": "Se requiere un token de autenticación para suscribirse a un foro.",
+    "subscribeUnauthorized": "No autorizado para suscribirse. Token inválido o expirado.",
+    "forumNotFoundSubscribe": "Foro no encontrado al intentar suscribirse.",
+    "subscribeUnknownError": "Error desconocido al intentar suscribirse al foro.",
+    "subscribeGenericError": "Error genérico al suscribirse al foro.",
+    "unsubscribeGenericError": "Error genérico al desuscribirse del foro.",
+    "unsubscribeUnknownError": "Error desconocido al intentar desuscribirse del foro."
+  },
+  "notifications": {
+    "error": {
+      "missingToken": "Falta token JWT para suscribirse a notificaciones.",
+      "stomp": "Error de conexión STOMP en notificaciones.",
+      "websocket": "Error de WebSocket en notificaciones."
+    },
+    "noText": "[Notificación sin texto]",
+    "list": {
+      "title": "Notificaciones",
+      "noNotifications": "No hay notificaciones",
+      "checkBackLater": "Vuelve más tarde para ver nuevas actualizaciones.",
+      "viewForum": "Ver foro",
+      "close": "Cerrar"
+    }
+  },
+  "connection": {
+    "error": {
+      "missingToken": "No se encontró el token de autenticación para la conexión WebSocket.",
+      "stomp": "Error de conexión STOMP: {{message}}",
+      "websocket": "Error de WebSocket en la conexión."
+    }
   }
 }
