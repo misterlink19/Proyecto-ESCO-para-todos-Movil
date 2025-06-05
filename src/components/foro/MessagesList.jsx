@@ -1,3 +1,4 @@
+// src/components/foro/MessagesList.jsx
 import { useEffect, useRef } from "react";
 import { IonText } from "@ionic/react";
 import MessageCard from "./MessageCard";

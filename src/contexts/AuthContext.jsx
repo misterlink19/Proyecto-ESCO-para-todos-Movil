@@ -1,4 +1,5 @@
 // src/contexts/AuthContext.jsx
+
 import React, {
   createContext,
   useContext,
@@ -8,7 +9,7 @@ import React, {
   useMemo,
 } from "react";
 import { AuthService } from "../services/auth-service";
-import { useTranslation } from "react-i18next"; 
+import { useTranslation } from "react-i18next";
 
 // 1. Crear el Contexto
 const AuthContext = createContext(null);
@@ -16,39 +17,45 @@ const AuthContext = createContext(null);
 export const useAuth = () => {
   const context = useContext(AuthContext);
   const { t } = useTranslation("common");
-
   if (!context) {
-
-    throw new Error(t("authContext.providerError")); 
+    throw new Error(t("authContext.providerError"));
   }
   return context;
 };
 
-// 2. Crear el Proveedor del Contexto
+// 2. Proveedor
 export const AuthProvider = ({ children }) => {
-  const { t } = useTranslation("common"); 
+  const { t } = useTranslation("common");
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [initialLoading, setInitialLoading] = useState(true); 
+  const [initialLoading, setInitialLoading] = useState(true);
 
   const initializeAuth = useCallback(async () => {
     setInitialLoading(true);
-    const storedToken = AuthService.getToken();
-    const storedUser = AuthService.getUserData();
+    try {
+      const storedToken = await AuthService.getToken();
+      const storedUser = await AuthService.getUserData();
 
-    if (storedToken) {
-      setToken(storedToken);
-      setIsAuthenticated(true);
-
-      setUser(storedUser || { email: t("authContext.defaultUser") }); 
-    } else {
-      AuthService.clearSession();
+      if (storedToken) {
+        setToken(storedToken);
+        setIsAuthenticated(true);
+        setUser(storedUser || { email: t("authContext.defaultUser") });
+      } else {
+        await AuthService.clearSession();
+        setToken(null);
+        setUser(null);
+        setIsAuthenticated(false);
+      }
+    } catch (error) {
+      console.error("Error inicializando AuthContext:", error);
+      await AuthService.clearSession();
       setToken(null);
       setUser(null);
       setIsAuthenticated(false);
+    } finally {
+      setInitialLoading(false);
     }
-    setInitialLoading(false); 
   }, [t]);
 
   useEffect(() => {
@@ -58,32 +65,32 @@ export const AuthProvider = ({ children }) => {
   const login = useCallback(async (email, password) => {
     try {
       const response = await AuthService.login(email, password);
-      const newToken = AuthService.getToken();
-      const newUserData = AuthService.getUserData();
+      const newToken = await AuthService.getToken();
+      const newUserData = await AuthService.getUserData();
 
-      if (newToken && newUserData) { 
+      if (newToken && newUserData) {
         setToken(newToken);
         setIsAuthenticated(true);
-        setUser(newUserData); 
+        setUser(newUserData);
       } else {
         setToken(response.token);
         setIsAuthenticated(true);
         setUser(response.usuario);
-        AuthService.setToken(response.token); 
-        AuthService.setUserData(response.usuario); 
+        await AuthService.setToken(response.token);
+        await AuthService.setUserData(response.usuario);
       }
-
       return response;
     } catch (error) {
-      AuthService.clearSession(); 
+      await AuthService.clearSession();
       setToken(null);
       setUser(null);
       setIsAuthenticated(false);
-      throw error; 
-    } 
-  }, []); 
-  const logout = useCallback(() => {
-    AuthService.clearSession();
+      throw error;
+    }
+  }, []);
+
+  const logout = useCallback(async () => {
+    await AuthService.clearSession();
     setToken(null);
     setUser(null);
     setIsAuthenticated(false);
@@ -94,14 +101,13 @@ export const AuthProvider = ({ children }) => {
       user,
       token,
       isAuthenticated,
-      loading: initialLoading, 
+      loading: initialLoading,
       login,
       logout,
     };
-  }, [user, token, isAuthenticated, initialLoading, login, logout]); 
+  }, [user, token, isAuthenticated, initialLoading, login, logout]);
 
-  if (initialLoading) { 
-
+  if (initialLoading) {
     return <div>{t("authContext.initialLoadingMessage")}</div>;
   }
 

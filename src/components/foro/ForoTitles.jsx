@@ -45,7 +45,7 @@ const ForoTitles = () => {
         );
         setMensajeCounts(countsObj);
       } catch (err) {
-        console.error("Error al cargar los foros:", err); 
+        console.error("Error al cargar los foros:", err);
         setError(err.message);
       } finally {
         setLoading(false);
@@ -86,7 +86,7 @@ const ForoTitles = () => {
         </div>
 
         {user && (
-          <Link to="/foro/crear">
+          <Link to="/usuario/foro/crear">
             <button
               className="
                 !bg-gradient-to-r !from-[#00a19a] !to-[#008f85]
@@ -116,15 +116,16 @@ const ForoTitles = () => {
             foros.map((foro) => (
               <div
                 key={foro.id}
-                className="!rounded-lg !border !p-4 cursor-pointer hover:!bg-gray-50 dark:hover:!bg-gray-800 transition-colors"
-                onClick={() => navigate(`/foro/${foro.id}`)}
+                className="!rounded-lg !border !p-3 sm:!p-4 cursor-pointer hover:!bg-gray-50 dark:hover:!bg-gray-800 transition-colors" // Reducido el padding para móviles
+                onClick={() => navigate(`${user?'/usuario':''}/foro/${foro.id}`)}
               >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className="font-medium text-lg !text-black dark:!text-white">
+                {/* Ajuste para móviles: flex-col en pantallas pequeñas, flex-row en md y superior */}
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between">
+                  <div className="w-full sm:w-auto mb-2 sm:mb-0"> {/* Ocupa todo el ancho en móvil, mb para espacio */}
+                    <h3 className="font-medium text-base sm:text-lg !text-black dark:!text-white leading-tight"> {/* Texto más pequeño y sin tanto espacio */}
                       {foro.titulo}
                     </h3>
-                    <p className="text-sm !text-gray-500 dark:!text-gray-400">
+                    <p className="text-xs sm:text-sm !text-gray-500 dark:!text-gray-400 mt-1"> {/* Texto más pequeño, un poco de margen */}
                       {t("titles.authorPrefix")}{" "}
                       <span className="font-semibold">
                         {foro.autor?.nombre || t("titles.defaultAuthor")}
@@ -139,14 +140,12 @@ const ForoTitles = () => {
                         : t("details.unknownDate")}{" "}
                     </p>
                   </div>
-                  <div className="flex items-center space-x-4 text-sm !text-gray-500 dark:!text-gray-400">
-                    <div className="flex items-center">
-                      <MessageCircle className="mr-1 h-4 w-4" />{" "}
-                      <span>
-                        {/* CORREGIDO: Uso de t() para el sufijo del contador de mensajes */}
-                        {t("titles.messageCountSuffix", { count: typeof mensajeCounts[foro.id] === "number" ? mensajeCounts[foro.id] : 0 })}
-                      </span>
-                    </div>
+                  {/* Icono de mensajes a la derecha, centrado verticalmente si el espacio lo permite */}
+                  <div className="flex-shrink-0 flex items-center space-x-1 text-xs sm:text-sm !text-gray-500 dark:!text-gray-400"> {/* Texto de contador más pequeño */}
+                    <MessageCircle className="mr-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4" />{" "} {/* Icono más pequeño */}
+                    <span>
+                      {t("titles.messageCountSuffix", { count: typeof mensajeCounts[foro.id] === "number" ? mensajeCounts[foro.id] : 0 })}
+                    </span>
                   </div>
                 </div>
               </div>

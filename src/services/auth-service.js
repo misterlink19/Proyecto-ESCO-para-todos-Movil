@@ -1,6 +1,6 @@
 // src/services/auth-service.js
 
-// Importa API_BASE_URL del archivo de configuración global
+import { Preferences } from "@capacitor/preferences";
 import { API_BASE_URL } from "../config";
 
 const TOKEN_KEY = "authToken";
@@ -13,35 +13,58 @@ const AUTH_ERROR_MESSAGES = {
 };
 
 export const AuthService = {
-  // --- Funciones para interactuar con sessionStorage ---
-  setToken: (token) => {
-    sessionStorage.setItem(TOKEN_KEY, token);
+  // --- Funciones usando @capacitor/preferences ---
+  setToken: async (token) => {
+    try {
+      await Preferences.set({ key: TOKEN_KEY, value: token });
+    } catch (err) {
+      console.error("Error guardando el token en Preferences:", err);
+    }
   },
 
-  getToken: () => {
-    return sessionStorage.getItem(TOKEN_KEY);
+  getToken: async () => {
+    try {
+      const { value } = await Preferences.get({ key: TOKEN_KEY });
+      return value;
+    } catch (err) {
+      console.error("Error leyendo token desde Preferences:", err);
+      return null;
+    }
   },
 
-  setUserData: (userData) => {
-    sessionStorage.setItem(USER_DATA_KEY, JSON.stringify(userData));
+  setUserData: async (userData) => {
+    try {
+      await Preferences.set({ key: USER_DATA_KEY, value: JSON.stringify(userData) });
+    } catch (err) {
+      console.error("Error guardando userData en Preferences:", err);
+    }
   },
 
-  getUserData: () => {
-    const userDataString = sessionStorage.getItem(USER_DATA_KEY);
-    return userDataString ? JSON.parse(userDataString) : null;
+  getUserData: async () => {
+    try {
+      const { value } = await Preferences.get({ key: USER_DATA_KEY });
+      return value ? JSON.parse(value) : null;
+    } catch (err) {
+      console.error("Error leyendo userData desde Preferences:", err);
+      return null;
+    }
   },
 
-  clearSession: () => {
-    sessionStorage.removeItem(TOKEN_KEY);
-    sessionStorage.removeItem(USER_DATA_KEY);
+  clearSession: async () => {
+    try {
+      await Preferences.remove({ key: TOKEN_KEY });
+      await Preferences.remove({ key: USER_DATA_KEY });
+    } catch (err) {
+      console.error("Error borrando sesión en Preferences:", err);
+    }
   },
 
-  isLoggedIn: () => {
-    return !!sessionStorage.getItem(TOKEN_KEY);
+  isLoggedIn: async () => {
+    const token = await AuthService.getToken();
+    return !!token;
   },
 
-  // --- Funciones para llamar al Backend ---
-
+  // --- Funciones para comunicar con el backend ---
   register: async (user) => {
     try {
       const response = await fetch(`${API_BASE_URL}/auth/register`, {
@@ -54,9 +77,8 @@ export const AuthService = {
       const rawBody = await response.text();
 
       if (!response.ok) {
-        let errorMessage = AUTH_ERROR_MESSAGES.REGISTER_GENERIC_ERROR; // Mensaje genérico por defecto
+        let errorMessage = AUTH_ERROR_MESSAGES.REGISTER_GENERIC_ERROR;
         let backendMessage = null;
-
         try {
           if (contentType && contentType.includes("application/json")) {
             const json = JSON.parse(rawBody);
@@ -64,36 +86,29 @@ export const AuthService = {
           } else {
             backendMessage = rawBody;
           }
-        } catch (parseError) {
-          // Si falla el parseo, usamos rawBody como fallback o simplemente la clave genérica
+        } catch {
           backendMessage = rawBody;
         }
-
-        // Priorizamos el mensaje del backend si está disponible y es adecuado para mostrar
-        // De lo contrario, usamos nuestra clave predefinida para la traducción
         throw new Error(backendMessage || errorMessage);
       }
 
       if (contentType && contentType.includes("application/json")) {
-        const userData = JSON.parse(rawBody);
-        return userData;
+        return JSON.parse(rawBody);
       } else {
-        // Si el backend no devuelve JSON para una respuesta exitosa, es un escenario inesperado
-        // Esto podría indicar un error en la respuesta de éxito del backend
         throw new Error(AUTH_ERROR_MESSAGES.REGISTER_GENERIC_ERROR);
       }
     } catch (error) {
       console.error("Error al registrar al usuario:", error);
-      // Si el mensaje de error ya es una clave de traducción de un lanzamiento anterior, lo relanzamos.
-      // De lo contrario, lanzamos una clave de error genérica para el registro.
       if (Object.values(AUTH_ERROR_MESSAGES).includes(error.message)) {
         throw error;
       }
       throw new Error(AUTH_ERROR_MESSAGES.REGISTER_GENERIC_ERROR);
     }
   },
+
   login: async (email, password) => {
     try {
+          console.log("=== DEBUG: auth-service usando URL:", API_BASE_URL);
       const response = await fetch(`${API_BASE_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -105,7 +120,6 @@ export const AuthService = {
 
       if (!response.ok) {
         let backendMessage = null;
-
         try {
           if (contentType && contentType.includes("application/json")) {
             const json = JSON.parse(rawBody);
@@ -113,20 +127,18 @@ export const AuthService = {
           } else {
             backendMessage = rawBody;
           }
-        } catch (parseError) {
+        } catch {
           backendMessage = rawBody;
         }
-
-        throw new Error(
-          backendMessage || AUTH_ERROR_MESSAGES.LOGIN_GENERIC_ERROR
-        );
+        throw new Error(backendMessage || AUTH_ERROR_MESSAGES.LOGIN_GENERIC_ERROR);
       }
 
       if (contentType && contentType.includes("application/json")) {
         const data = JSON.parse(rawBody);
         if (data.token && data.usuario) {
-          AuthService.setToken(data.token);
-          AuthService.setUserData(data.usuario);
+          // Guardamos token y usuario en Preferences
+          await AuthService.setToken(data.token);
+          await AuthService.setUserData(data.usuario);
         }
         return data;
       } else {

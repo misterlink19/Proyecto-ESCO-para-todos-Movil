@@ -11,18 +11,19 @@ const ChatInput = ({
   user,
   t,
 }) => {
-  const location = useLocation(); // Obtener el objeto location para la ruta actual
+  const location = useLocation(); // Para obtener la ruta actual
 
   return (
     <>
       {user ? (
         <IonItem
-          className="
-            ion-margin-top 
-            rounded-md 
-            border border-gray-300 dark:border-gray-700
-          "
           lines="none"
+          // A continuación se sobreescriben los padding internos de IonItem
+          style={{
+            "--inner-padding-start": "0",
+            "--inner-padding-end": "0",
+          }}
+          className="ion-margin-top rounded-md border border-gray-300 dark:border-gray-700 flex items-center"
         >
           <IonInput
             placeholder={t("details.chat.messagePlaceholder")}
@@ -31,21 +32,14 @@ const ChatInput = ({
             onKeyPress={(e) => {
               if (e.key === "Enter") handleSendMessage();
             }}
-            className="
-              w-full 
-              px-3 py-2 
-              bg-white dark:bg-gray-900 
-              border border-gray-200 dark:border-gray-600 
-              rounded-md
-            "
+            className="flex-1 px-3 py-2 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-600 rounded-md"
           />
 
-          {/* Aquí, aplicamos ! para ganar prioridad sobre Ionic */}
           <button
             onClick={handleSendMessage}
             disabled={!isConnected || !messageInput.trim()}
             className={`
-              ml-2 flex items-center 
+              flex items-center 
               !bg-[#003060] !text-white 
               !px-6 !py-3 !rounded-lg 
               !hover:bg-[#002a4a] 
@@ -64,8 +58,8 @@ const ChatInput = ({
           {t("details.chat.loginToParticipate")}
           <Link
             to="/login"
-            //  Pasar el estado 'from' con la ruta actual
-            state={{ from: location.pathname }} 
+            // Pasar el estado 'from' con la ruta actual
+            state={{ from: location.pathname }}
             className="font-bold text-blue-600 ml-1"
           >
             {t("details.chat.loginLink")}

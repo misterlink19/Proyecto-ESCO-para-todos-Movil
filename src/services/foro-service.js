@@ -23,11 +23,8 @@ const FORO_ERROR_MESSAGES = {
   SUBSCRIBE_UNKNOWN_ERROR: "forumService.subscribeUnknownError",
   SUBSCRIBE_GENERIC_ERROR: "forumService.subscribeGenericError",
   UNSUBSCRIBE_GENERIC_ERROR: "forumService.unsubscribeGenericError",
-  UNSUBSCRIBE_UNKNOWN_ERROR: "forumService.unsubscribeUnknownError", 
-
-
+  UNSUBSCRIBE_UNKNOWN_ERROR: "forumService.unsubscribeUnknownError",
 };
-
 
 /**
  * Obtiene todos los foros disponibles.
@@ -48,8 +45,6 @@ export const getForos = async () => {
     return await response.json(); // Devuelve los datos de los foros
   } catch (error) {
     console.error("Error al cargar los foros:", error);
-    // Si el error ya es una instancia de Error con un mensaje clave, lo relanzamos
-    // Si no, podemos envolverlo para estandarizar el mensaje
     if (error.message && Object.values(FORO_ERROR_MESSAGES).includes(error.message)) {
       throw error;
     }
@@ -124,16 +119,16 @@ export const getMensajes = async (id) => {
  */
 export const createForo = async (foroData) => {
   try {
-    const token = AuthService.getToken(); // Obtener el token JWT
+    const token = await AuthService.getToken(); // ← Ahora usamos await
     if (!token) {
-      throw new Error(FORO_ERROR_MESSAGES.NO_AUTH_TOKEN); // Usamos la clave de error
+      throw new Error(FORO_ERROR_MESSAGES.NO_AUTH_TOKEN);
     }
 
     const response = await fetch(`${API_BASE_URL}/foros`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}` // Incluir el token JWT
+        "Authorization": `Bearer ${token}`, // Incluir el token JWT
       },
       body: JSON.stringify(foroData), // foroData debe tener { titulo, descripcion }
     });
@@ -160,30 +155,29 @@ export const createForo = async (foroData) => {
  * @throws {Error} Si ocurre un error al suscribirse al foro o no hay token de autenticación.
  */
 export const subscribeToForo = async (foroId) => {
-  const token = AuthService.getToken();
+  const token = await AuthService.getToken(); // ← Ahora usamos await
   if (!token) {
-    throw new Error(FORO_ERROR_MESSAGES.NO_AUTH_TOKEN_SUBSCRIBE); // Usamos la clave de error
+    throw new Error(FORO_ERROR_MESSAGES.NO_AUTH_TOKEN_SUBSCRIBE);
   }
 
   try {
     const response = await fetch(`${API_BASE_URL}/foros/${foroId}/suscribirse`, {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`,
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`,
       },
-      body: JSON.stringify({})
+      body: JSON.stringify({}),
     });
 
     if (!response.ok) {
-      let errorMessage = FORO_ERROR_MESSAGES.SUBSCRIBE_UNKNOWN_ERROR; // Mensaje por defecto
+      let errorMessage = FORO_ERROR_MESSAGES.SUBSCRIBE_UNKNOWN_ERROR;
       if (response.status === 403) {
         errorMessage = FORO_ERROR_MESSAGES.SUBSCRIBE_UNAUTHORIZED;
       } else if (response.status === 404) {
         errorMessage = FORO_ERROR_MESSAGES.FORUM_NOT_FOUND_SUBSCRIBE;
       } else {
         const errorData = await response.json().catch(() => ({}));
-        // Si el backend envía un mensaje específico, lo usamos
         if (errorData.message) {
           errorMessage = errorData.message;
         } else {
@@ -193,17 +187,15 @@ export const subscribeToForo = async (foroId) => {
       throw new Error(errorMessage);
     }
 
-    return true; // La suscripción fue exitosa
+    return true;
   } catch (error) {
     console.error("Error al intentar suscribirse al foro:", error);
     if (error.message && Object.values(FORO_ERROR_MESSAGES).includes(error.message)) {
       throw error;
     }
-    // Si el error original no es una de nuestras claves predefinidas, lo relanzamos con una clave genérica
     throw new Error(FORO_ERROR_MESSAGES.SUBSCRIBE_GENERIC_ERROR);
   }
 };
-
 
 /**
  * Desuscribe al usuario autenticado de un foro específico.
@@ -212,26 +204,26 @@ export const subscribeToForo = async (foroId) => {
  * @throws {Error} Si ocurre un error al desuscribirse del foro o no hay token de autenticación.
  */
 export const unsubscribeFromForo = async (foroId) => {
-  const token = AuthService.getToken();
+  const token = await AuthService.getToken(); // ← Ahora usamos await
   if (!token) {
     throw new Error(FORO_ERROR_MESSAGES.NO_AUTH_TOKEN_SUBSCRIBE);
   }
 
   try {
     const response = await fetch(`${API_BASE_URL}/foros/${foroId}/suscripcion`, {
-      method: 'DELETE', 
+      method: "DELETE",
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`,
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`,
       },
     });
 
     if (!response.ok) {
-      let errorMessage = FORO_ERROR_MESSAGES.UNSUBSCRIBE_UNKNOWN_ERROR; // Mensaje por defecto
+      let errorMessage = FORO_ERROR_MESSAGES.UNSUBSCRIBE_UNKNOWN_ERROR;
       if (response.status === 403) {
-        errorMessage = FORO_ERROR_MESSAGES.SUBSCRIBE_UNAUTHORIZED; // Reutilizamos Unauthorized
+        errorMessage = FORO_ERROR_MESSAGES.SUBSCRIBE_UNAUTHORIZED;
       } else if (response.status === 404) {
-        errorMessage = FORO_ERROR_MESSAGES.FORUM_NOT_FOUND_SUBSCRIBE; // Reutilizamos Forum Not Found
+        errorMessage = FORO_ERROR_MESSAGES.FORUM_NOT_FOUND_SUBSCRIBE;
       } else {
         const errorData = await response.json().catch(() => ({}));
         if (errorData.message) {
@@ -243,7 +235,7 @@ export const unsubscribeFromForo = async (foroId) => {
       throw new Error(errorMessage);
     }
 
-    return true; // La desuscripción fue exitosa
+    return true;
   } catch (error) {
     console.error("Error al intentar desuscribirse del foro:", error);
     if (error.message && Object.values(FORO_ERROR_MESSAGES).includes(error.message)) {
@@ -252,7 +244,6 @@ export const unsubscribeFromForo = async (foroId) => {
     throw new Error(FORO_ERROR_MESSAGES.UNSUBSCRIBE_GENERIC_ERROR);
   }
 };
-
 
 /**
  * Obtiene la lista de usuarios suscritos a un foro específico.

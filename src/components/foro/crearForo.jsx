@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { IonToast, IonSpinner } from "@ionic/react";
-import { createForo, subscribeToForo } from "@/services/foro-service";
+import { createForo, subscribeToForo } from "@/services/foro-service"; // Importa ambas funciones
 import { useTranslation } from "react-i18next";
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/contexts/AuthContext"; // Importa useAuth para obtener el token
 
 const CrearForo = () => {
   const { t } = useTranslation('foros');
@@ -67,7 +67,7 @@ const CrearForo = () => {
 
       // Pequeño retraso para que el usuario pueda ver el toast antes de navegar
       setTimeout(() => {
-        navigate(`/foro/${newForo.id}`);
+        navigate(`/usuario/foro/${newForo.id}`);
       }, 500);
     } catch (error) {
       // Si falla la creación del foro (paso 1), mostramos un error general
