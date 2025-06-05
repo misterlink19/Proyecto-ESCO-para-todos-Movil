@@ -1,10 +1,9 @@
 import { API_BASE_URL } from "../config";
 import { AuthService } from "./auth-service";
 
-
 const EstadisticasService = {
   obtenerDashboard: async () => {
-    const token = AuthService.getToken();
+    const token = await AuthService.getToken(); 
 
     const response = await fetch(`${API_BASE_URL}/estadisticas/dashboard`, {
       method: "GET",
