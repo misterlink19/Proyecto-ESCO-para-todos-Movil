@@ -20,11 +20,7 @@ import {
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 
 const userRole = "admin"
-const currentUser = {
-  name: "María García",
-  email: "maria.garcia@universidad.edu",
-  avatar: "https://ui-avatars.com/api/?name=MG&background=00a19a&color=fff",
-}
+
 
 const userMenuItems = [
   { title: "Competencias ESCO", url: "/usuario/competencias", icon: BookOpen },
@@ -142,36 +138,6 @@ const SideBar = () => {
               </nav>
             </>
           )}
-        </div>
-
-        {/* Footer solo móvil */}
-        <div className="md:!hidden !border-t !px-3 !py-2 !shrink-0">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button className="!flex !items-center !gap-2 !w-full !px-2 !py-2 !rounded-md hover:!bg-gray-100">
-                <Avatar className="!h-6 !w-6">
-                  <AvatarImage src={currentUser.avatar} />
-                  <AvatarFallback>MG</AvatarFallback>
-                </Avatar>
-                <div className="!flex !flex-col !text-left">
-                  <span className="!text-sm !font-medium">{currentUser.name}</span>
-                  <span className="!text-xs !text-muted-foreground">
-                    {userRole === "admin" ? "Administrador" : "Usuario"}
-                  </span>
-                </div>
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent side="top" className="!w-[--radix-popper-anchor-width]">
-              <DropdownMenuItem>
-                <Settings className="!mr-2 !h-4 !w-4" />
-                <span>Configuración</span>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <LogOut className="!mr-2 !h-4 !w-4" />
-                <span>Cerrar sesión</span>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
       </aside>
     </>
