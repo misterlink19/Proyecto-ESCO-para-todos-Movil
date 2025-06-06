@@ -4,7 +4,7 @@ import { AuthService } from "./auth-service";
 const EscoGptService = {
   // Enviar una consulta GPT
   submitConsulta: async (datosConsulta) => {
-    const token = AuthService.getToken();
+    const token = await AuthService.getToken();
 
     const response = await fetch(`${API_BASE_URL}/submit`, {
       method: "POST",
@@ -25,7 +25,7 @@ const EscoGptService = {
 
   // Obtener historial del usuario
   obtenerHistorico: async () => {
-    const token = AuthService.getToken();
+    const token = await AuthService.getToken();
 
     const response = await fetch(`${API_BASE_URL}/historico`, {
       method: "GET",
