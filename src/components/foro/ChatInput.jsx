@@ -18,7 +18,6 @@ const ChatInput = ({
       {user ? (
         <IonItem
           lines="none"
-          // A continuación se sobreescriben los padding internos de IonItem
           style={{
             "--inner-padding-start": "0",
             "--inner-padding-end": "0",

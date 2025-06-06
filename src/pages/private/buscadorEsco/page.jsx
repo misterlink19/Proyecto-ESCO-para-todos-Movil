@@ -1,4 +1,4 @@
-import Footer from "@/components/footer";
+
 import Header from "@/components/header";
 import SideBar from "@/components/sideBar";
 import { IonContent, IonPage } from "@ionic/react";
@@ -136,7 +136,6 @@ const BuscadorEsco = () => {
                     </div>
                 </div>
 
-                <Footer />
             </IonContent>
         </IonPage>
     )

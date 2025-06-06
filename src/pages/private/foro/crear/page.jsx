@@ -5,8 +5,7 @@ import { IonPage, IonContent, IonButtons, IonIcon, IonButton } from "@ionic/reac
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import Header from "@/components/header"; // Tu componente Header
-import Footer from "@/components/footer"; // Tu componente Footer
+import Header from "@/components/header";
 import SideBar from "@/components/sideBar";
 
 
@@ -29,7 +28,6 @@ const CrearForoPage = () => {
                   </div>
               </div>
 
-              <Footer />
           </IonContent>
       </IonPage>
   );

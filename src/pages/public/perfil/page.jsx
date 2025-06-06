@@ -1,7 +1,6 @@
 import { IonPage, IonContent, IonText } from "@ionic/react";
 import { useEffect, useState } from "react";
 import Header from "@/components/header";
-import Footer from "@/components/footer";
 import PerfilView from "@/components/perfil/PerfilView";
 import { DatosService } from "@/services/datos-service";
 import { useTranslation } from "react-i18next"; 
@@ -37,7 +36,6 @@ const Perfil = () => {
           )}
           {usuario && <PerfilView usuario={usuario} recargarDatosUsuario={fetchUsuarioActualizado} />}
         </div>
-        <Footer />
       </IonContent>
     </IonPage>
   );

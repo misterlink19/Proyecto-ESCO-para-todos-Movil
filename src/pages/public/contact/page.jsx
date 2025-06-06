@@ -1,7 +1,7 @@
 import { IonPage, IonContent } from '@ionic/react'
 
 import Header from '@/components/header'
-import Footer from '@/components/footer'
+
 import ContactInfo from '@/components/contact/ContactInfo'
 import ContactForm from '@/components/contact/ContactForm'
 
@@ -16,7 +16,6 @@ const Contact = () => {
             <ContactForm />
           </div>
         </div>
-        <Footer></Footer>
       </IonContent>
     </IonPage>
   )

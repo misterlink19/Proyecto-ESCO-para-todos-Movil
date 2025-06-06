@@ -2,7 +2,6 @@ import { IonPage, IonContent, IonText } from "@ionic/react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Header from "@/components/header";
-import Footer from "@/components/footer";
 import UsuarioResumenView from "@/components/perfil/UsuarioResumenView";
 import { DatosService } from "@/services/datos-service";
 import SideBar from "@/components/sideBar";
@@ -45,8 +44,6 @@ const UsuarioVista = () => {
           </div>
         </div>
 
-        
-        <Footer />
       </IonContent>
     </IonPage>
   );

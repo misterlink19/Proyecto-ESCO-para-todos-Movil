@@ -16,7 +16,6 @@ import {
   getSuscriptores,
 } from "@/services/foro-service";
 import Header from "@/components/header";
-import Footer from "@/components/footer";
 import useForumChat from "@/hooks/useForumChat";
 import { useTranslation } from "react-i18next"; 
 import { useAuth } from "@/contexts/AuthContext";
@@ -191,7 +190,6 @@ const ForoDetails = () => {
               </button>
             </Link>
           </div>
-          <Footer />
         </IonContent>
       </IonPage>
     );
@@ -222,7 +220,6 @@ const ForoDetails = () => {
               </button>
             </Link>
           </div>
-          <Footer />
         </IonContent>
       </IonPage>
     );
@@ -270,8 +267,6 @@ const ForoDetails = () => {
             t={t}
           />
         </div>
-
-        <Footer />
       </IonContent>
     </IonPage>
   );

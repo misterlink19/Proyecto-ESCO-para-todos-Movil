@@ -1,7 +1,6 @@
 import { IonContent, IonPage } from "@ionic/react"
 import Header from "../header"
 import SideBar from "../sideBar"
-import Footer from "../footer"
 import ForoDetails from "./ForoDetails"
 import ForoDetailsForUser from "./ForoDetailsForUser"
 
@@ -19,7 +18,6 @@ const ForoUserDetails = () => {
                     </div>
                 </div>
 
-                <Footer />
             </IonContent>
         </IonPage>
     )

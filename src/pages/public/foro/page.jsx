@@ -1,6 +1,5 @@
 // src/pages/public/foro/page.jsx
 
-import Footer from "@/components/footer"
 import ForoTitles from "@/components/foro/ForoTitles"
 import Header from "@/components/header"
 import { IonPage, IonContent } from "@ionic/react"
@@ -22,7 +21,7 @@ const Foro = () => {
             </div>
           </div>
         </div>
-        <Footer></Footer>
+
       </IonContent>
     </IonPage>
   )

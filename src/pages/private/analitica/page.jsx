@@ -2,7 +2,7 @@ import CardKpi from "@/components/analitica/CardKpi";
 import GraficoBarra from "@/components/analitica/GraficoBarra";
 import GraficoLineal from "@/components/analitica/GraficoLineal";
 import TablaBusqueda from "@/components/analitica/TablaBusqueda";
-import Footer from "@/components/footer";
+
 import Header from "@/components/header";
 import SideBar from "@/components/sideBar";
 import EstadisticasService from "@/services/estadistica-service";
@@ -95,7 +95,6 @@ const Analitica = () => {
                     </div>
                 </div>
 
-                <Footer />
             </IonContent>
         </IonPage>
     )

@@ -5,7 +5,6 @@ import AboutBanner from '@/components/about/AboutBanner'
 import AboutContent from '@/components/about/AboutContent'
 import AboutGoals from '@/components/about/AboutGoals'
 import Header from '@/components/header'
-import Footer from '@/components/footer'
 
 
 const About = () => {
@@ -19,7 +18,6 @@ const About = () => {
           <AboutGoals />
           <AboutTeam />
         </div>
-        <Footer></Footer>
       </IonContent>
     </IonPage>
   )

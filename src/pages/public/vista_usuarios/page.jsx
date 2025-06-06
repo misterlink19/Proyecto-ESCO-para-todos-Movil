@@ -11,7 +11,6 @@ import {
 } from "@ionic/react";
 import { useEffect, useState } from "react";
 import Header from "@/components/header";
-import Footer from "@/components/footer";
 import { searchOutline } from "ionicons/icons";
 import { DatosService } from "@/services/datos-service";
 import { useNavigate } from "react-router-dom";
@@ -91,7 +90,6 @@ const Usuarios = () => {
             ))}
           </IonList>
         </div>
-        <Footer />
       </IonContent>
     </IonPage>
   );

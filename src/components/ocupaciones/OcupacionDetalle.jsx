@@ -1,7 +1,7 @@
 import { IonContent, IonPage } from "@ionic/react";
 import Header from "../header";
 import SideBar from "../sideBar";
-import Footer from "../footer";
+
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -203,7 +203,6 @@ const OcupacionDetalle = () => {
                     </div>
                 </div>
 
-                <Footer />
             </IonContent>
         </IonPage>
     )

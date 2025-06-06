@@ -1,4 +1,4 @@
-import Footer from "@/components/footer";
+
 import ForoTitles from "@/components/foro/ForoTitles";
 import Header from "@/components/header";
 import SideBar from "@/components/sideBar";
@@ -25,7 +25,6 @@ const ForoUser = () => {
                     </div>
                 </div>
 
-                <Footer />
             </IonContent>
         </IonPage>
     )

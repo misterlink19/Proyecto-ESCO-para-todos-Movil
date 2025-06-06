@@ -4,7 +4,7 @@ import InfoSection from '../../../components/home/InfoSection.jsx'
 import FeatureSection from '../../../components/home/FeatureSection.jsx'
 import AccountSection from '../../../components/home/AccountSection.jsx'
 import Header from '../../../components/header.jsx'
-import Footer from '../../../components/footer.jsx'
+
 
 const Home = () => {
   return (
@@ -17,7 +17,6 @@ const Home = () => {
             <FeatureSection />
             <AccountSection />
           </div>
-        <Footer></Footer> 
       </IonContent>
     </IonPage>
   )

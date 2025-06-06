@@ -1,4 +1,3 @@
-import Footer from "@/components/footer";
 import Header from "@/components/header";
 import SideBar from "@/components/sideBar";
 import { IonContent, IonPage, IonSpinner } from "@ionic/react";
@@ -124,7 +123,6 @@ const Competencias = () => {
                     </div>
                 </div>
 
-                <Footer />
             </IonContent>
         </IonPage>
     )

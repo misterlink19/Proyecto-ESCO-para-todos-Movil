@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/header";
-import Footer from "@/components/footer"; 
+
 
 
 const CrearForoPage = () => {
@@ -19,7 +19,6 @@ const CrearForoPage = () => {
         <div className="container mx-auto px-4 py-8 flex justify-center items-center min-h-[calc(100vh-200px)]">
           <CrearForo />
         </div>
-        <Footer /> 
       </IonContent>
     </IonPage>
   );
