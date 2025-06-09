@@ -1,6 +1,6 @@
 {
   "chart": {
-    "noDataRegistered": "No data has been registered"
+    "noDataRegistered": "No data registered"
   },
   "searchTable": {
     "title": "Top 10 Search Terms",
@@ -9,5 +9,19 @@
     "searchTermHeader": "Search Term",
     "quantityHeader": "Quantity",
     "percentageHeader": "Percentage"
+  },
+  "general": {
+    "loading": "Loading...",
+    "analyticsDashboardTitle": "Analytics Dashboard",
+    "analyticsDashboardDescription": "Platform usage statistics and metrics",
+    "totalUsers": "Total Users",
+    "activeUsers": "Active Users",
+    "activeUsersPercentage": "Percentage of Active Users",
+    "todaySearches": "Number of Searches Today",
+    "searchesPerDayTitle": "Searches Per Day",
+    "searchesPerDayDescription": "Number of searches performed in the last 11 days",
+    "usersRegisteredPerDayTitle": "Users Registered Per Day",
+    "usersRegisteredPerDayDescription": "New users registered in the last 11 days",
+    "errorFetchingData": "Error fetching data:"
   }
 }

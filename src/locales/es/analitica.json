@@ -9,5 +9,19 @@
     "searchTermHeader": "Término de Búsqueda",
     "quantityHeader": "Cantidad",
     "percentageHeader": "Porcentaje"
+  },
+  "general": {
+    "loading": "Cargando...",
+    "analyticsDashboardTitle": "Panel de Analíticas",
+    "analyticsDashboardDescription": "Estadísticas y métricas de uso de la plataforma",
+    "totalUsers": "Total de Usuarios",
+    "activeUsers": "Usuarios Activos",
+    "activeUsersPercentage": "Porcentaje de Usuarios Activos",
+    "todaySearches": "Cantidad de Búsquedas Hoy",
+    "searchesPerDayTitle": "Búsquedas Por Día",
+    "searchesPerDayDescription": "Número de búsquedas realizadas en los últimos 11 días",
+    "usersRegisteredPerDayTitle": "Usuarios Registrados por Día",
+    "usersRegisteredPerDayDescription": "Nuevos usuarios registrados en los últimos 11 días",
+    "errorFetchingData": "Error al buscar los datos:"
   }
 }

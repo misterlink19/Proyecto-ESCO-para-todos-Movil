@@ -1,13 +1,27 @@
 {
   "chart": {
-    "noDataRegistered": "Nenhum dado foi registrado"
+    "noDataRegistered": "Nenhum dado registado"
   },
   "searchTable": {
-    "title": "Top 10 Termos de Busca",
-    "description": "Os termos mais procurados na plataforma",
+    "title": "Top 10 Termos de Pesquisa",
+    "description": "Os termos mais pesquisados na plataforma",
     "positionHeader": "Posição",
-    "searchTermHeader": "Termo de Busca",
+    "searchTermHeader": "Termo de Pesquisa",
     "quantityHeader": "Quantidade",
-    "percentageHeader": "Porcentagem"
+    "percentageHeader": "Percentagem"
+  },
+  "general": {
+    "loading": "A carregar...",
+    "analyticsDashboardTitle": "Painel de Análises",
+    "analyticsDashboardDescription": "Estatísticas e métricas de uso da plataforma",
+    "totalUsers": "Total de Utilizadores",
+    "activeUsers": "Utilizadores Ativos",
+    "activeUsersPercentage": "Percentagem de Utilizadores Ativos",
+    "todaySearches": "Número de Pesquisas Hoje",
+    "searchesPerDayTitle": "Pesquisas Por Dia",
+    "searchesPerDayDescription": "Número de pesquisas realizadas nos últimos 11 dias",
+    "usersRegisteredPerDayTitle": "Utilizadores Registados por Dia",
+    "usersRegisteredPerDayDescription": "Novos utilizadores registados nos últimos 11 dias",
+    "errorFetchingData": "Erro ao procurar os dados:"
   }
 }
