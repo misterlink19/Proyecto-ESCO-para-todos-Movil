@@ -1,56 +1,56 @@
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { CompetenciaService } from "@/services/competencia-service"
-import { DatosService } from "@/services/datos-service"
-import { Plus, X } from "lucide-react"
-import { useEffect, useState } from "react"
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Plus, X } from "lucide-react";
+import { useTranslation } from "react-i18next"; 
+
 
 function obtenerColorTipo(tipo) {
   switch (tipo) {
     case "skill/competence":
-      return "bg-blue-100 text-blue-800"
+      return "bg-blue-100 text-blue-800";
     case "knowledge":
-      return "bg-green-100 text-green-800"
+      return "bg-green-100 text-green-800";
     default:
-      return "bg-gray-100 text-gray-800"
+      return "bg-gray-100 text-gray-800";
   }
 }
 
 function obtenerColorCategoria(categoria) {
   switch (categoria) {
     case "essential":
-      return "bg-green-700 text-white"; 
+      return "bg-green-700 text-white";
     case "optional":
-      return "bg-white text-blue-800 border border-blue-800"; 
+      return "bg-white text-blue-800 border border-blue-800";
     default:
       return "bg-gray-100 text-gray-800";
   }
 }
 
-function obtenerEtiquetaTipo(tipo) {
-  switch (tipo) {
-    case "skill/competence":
-      return "Habilidad"
-    case "knowledge":
-      return "Conocimiento"
-    default:
-      return tipo
-  }
-}
+const CompetenciaItem = ({ competencia, asignado, onToggle, categoria = "none" }) => {
+  const { t } = useTranslation("competencia"); 
 
-function obtenerEtiquetaCategoria(categoria) {
-  switch (categoria) {
-    case "essential":
-      return "Escencial"
-    case "optional":
-      return "Opcional"
-    default:
-      return tipo
-  }
-}
+  // Funciones para obtener las etiquetas traducidas
+  const obtenerEtiquetaTipo = (tipo) => {
+    switch (tipo) {
+      case "skill/competence":
+        return t("item.type.skillCompetence");
+      case "knowledge":
+        return t("item.type.knowledge");
+      default:
+        return t("item.type.default"); // Usar una clave por defecto si el tipo no coincide
+    }
+  };
 
-const CompetenciaItem = ({ competencia, asignado, onToggle, categoria="none"}) => {
-    
+  const obtenerEtiquetaCategoria = (categoria) => {
+    switch (categoria) {
+      case "essential":
+        return t("item.category.essential");
+      case "optional":
+        return t("item.category.optional");
+      default:
+        return t("item.category.default"); // Usar una clave por defecto si la categoría no coincide
+    }
+  };
 
   return (
     <div
@@ -63,12 +63,13 @@ const CompetenciaItem = ({ competencia, asignado, onToggle, categoria="none"}) =
           <h3 className="!font-semibold !m-0">{competencia.nombre}</h3>
           <div className="!flex !flex-row !gap-2">
             <Badge variant="outline" className={obtenerColorTipo(competencia.tipo)}>
-              {obtenerEtiquetaTipo(competencia.tipo)}
+              {obtenerEtiquetaTipo(competencia.tipo)} 
             </Badge>
-            {
-              categoria != "none" && 
-                <Badge variant="secondary" className={obtenerColorCategoria(categoria)}>{obtenerEtiquetaCategoria(categoria)}</Badge>
-             }
+            {categoria !== "none" && (
+              <Badge variant="secondary" className={obtenerColorCategoria(categoria)}>
+                {obtenerEtiquetaCategoria(categoria)} 
+              </Badge>
+            )}
           </div>
         </div>
 
@@ -86,17 +87,17 @@ const CompetenciaItem = ({ competencia, asignado, onToggle, categoria="none"}) =
         {asignado ? (
           <>
             <X className="h-4 w-4 mr-1" />
-            Quitar
+            {t("item.actions.remove")} 
           </>
         ) : (
           <>
             <Plus className="h-4 w-4 mr-1" />
-            Añadir
+            {t("item.actions.add")} 
           </>
         )}
       </Button>
     </div>
-  )
-}
+  );
+};
 
-export default CompetenciaItem
+export default CompetenciaItem;

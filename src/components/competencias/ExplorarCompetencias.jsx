@@ -2,6 +2,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Input } from "@/components/ui/input"
 import { Search } from "lucide-react"
 import CompetenciaItem from "./CompetenciaItem"
+import { useTranslation } from "react-i18next"; 
 
 const ExplorarCompetencias = ({
   competencias,
@@ -13,9 +14,10 @@ const ExplorarCompetencias = ({
   onToggle,
   usuarioCompetencias,
 }) => {
+  const { t } = useTranslation("competencia"); 
 
-  const enPerfil = (id) =>{
-      return usuarioCompetencias.has(id);
+  const enPerfil = (id) => {
+    return usuarioCompetencias.has(id);
   }
 
   return (
@@ -23,8 +25,8 @@ const ExplorarCompetencias = ({
       {/* Filtros y búsqueda */}
       <Card className="!shadow-none">
         <CardHeader>
-          <CardTitle className="!text-lg !text-[#003060]">Explorar Competencias</CardTitle>
-          <CardDescription>Busca y filtra competencias para añadir a tu perfil</CardDescription>
+          <CardTitle className="!text-lg !text-[#003060]">{t("explore.title")}</CardTitle>
+          <CardDescription>{t("explore.description")}</CardDescription>
         </CardHeader>
         <CardContent className="!space-y-4">
           <div className="!flex !flex-wrap !gap-4">
@@ -32,7 +34,7 @@ const ExplorarCompetencias = ({
             <div className="!relative !flex-grow !min-w-[250px]">
               <Search className="!absolute !left-2.5 !top-2.5 !h-4 !w-4 !text-muted-foreground" />
               <Input
-                placeholder="Buscar competencias..."
+                placeholder={t("explore.searchPlaceholder")}
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
                 className="!pl-8"
@@ -46,7 +48,7 @@ const ExplorarCompetencias = ({
                 onChange={(e) => setFiltroTipo(e.target.value)}
                 className="!px-3 !py-2 !border !border-input !rounded-md !bg-background !w-auto !flex-shrink-0"
               >
-                <option value="todos">Todos los tipos</option>
+                <option value="todos">{t("explore.allTypesOption")}</option>
                 {tipos.map((tipo) => (
                   <option key={tipo.value} value={tipo.value}>
                     {tipo.label}
@@ -62,7 +64,7 @@ const ExplorarCompetencias = ({
               <Card>
                 <CardContent className="!text-center !py-8">
                   <p className="!text-muted-foreground">
-                    No se encontraron competencias que coincidan con los filtros seleccionados.
+                    {t("explore.noCompetenciesFound")}
                   </p>
                 </CardContent>
               </Card>
@@ -73,7 +75,6 @@ const ExplorarCompetencias = ({
                   competencia={competencia}
                   asignado={enPerfil(competencia.id)}
                   onToggle={() => onToggle(competencia.id)}
-                  
                 />
               ))
             )}
@@ -84,4 +85,4 @@ const ExplorarCompetencias = ({
   )
 }
 
-export default ExplorarCompetencias
+export default ExplorarCompetencias;

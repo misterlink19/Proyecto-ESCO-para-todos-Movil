@@ -203,7 +203,7 @@ const Header = () => {
                         {t("nav.login")}
                       </button>
                     </NavLink>
-                    <NavLink to="/register" onClick={() => setIsMenuOpen(false)}>
+                    <NavLink to="/register" onClick={() => setIsMenuOpen(false)} className="block !mt-4">
                       <button className="!w-full !bg-blue-600 !text-white !text-sm !px-4 !py-2 !rounded hover:!bg-blue-700">
                         {t("nav.register")}
                       </button>
@@ -217,40 +217,15 @@ const Header = () => {
                         <span className="mr-2">👤</span> {/* Icono de usuario */}
                         {user?.nombre || t("nav.user")}
                       </div>
-                      {/* Aquí es donde iría el icono de NotificationsList.
-                        Necesitarías una prop como `renderAsIcon` o `isCompact` en tu
-                        componente NotificationsList para que solo muestre el icono.
-                        Ejemplo:
-                      */}
+                     
                       <NotificationsList
                         notifications={notifications}
                         onClear={clearNotifications}
-                        isMobileIcon={true} // Prop para renderizar solo el icono
-                                            // o una versión muy compacta.
-                                            // Debes implementar esta lógica en NotificationsList.
+                        isMobileIcon={true} 
                       />
                     </div>
 
-                    {/* Si NotificationsList no puede ser solo un icono y necesita mostrar su "caja"
-                      como en la captura (pero sin el título "NOTIFICACIONES"), entonces la
-                      estructura sería más bien:
-                    */}
-                    {/*
-                    <div className="!text-sm !text-gray-700 dark:!text-gray-300 !px-3 !py-1.5">
-                      👤 {user?.nombre || t("nav.user")}
-                    </div>
-                    <div className="px-1">
-                      <div className="max-h-48 overflow-y-auto border rounded-md border-gray-200 dark:border-gray-700">
-                        <NotificationsList
-                            notifications={notifications}
-                            onClear={clearNotifications}
-                            isMobile={true} 
-                        />
-                      </div>
-                    </div>
-                    */}
-                    
-                    {/* Fin de la alternativa */}
+                  
 
                     <div className="!px-3">
                       <NavLink to="/perfil" onClick={() => setIsMenuOpen(false)}>

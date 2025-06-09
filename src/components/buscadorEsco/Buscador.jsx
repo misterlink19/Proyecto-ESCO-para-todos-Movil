@@ -4,16 +4,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { Search } from "lucide-react";
+import { useTranslation } from "react-i18next"; 
 
 const Buscador = ({ onBuscar }) => {
+  const { t } = useTranslation("buscadorESCO"); 
 
-    const [consulta, setConsulta] = useState("");
+  const [consulta, setConsulta] = useState("");
   const [numResultados, setNumResultados] = useState([10]);
   const [modeloEmbeddings, setModeloEmbeddings] = useState("all-MiniLM-L6-v2");
 
   const manejarBusqueda = () => {
     if (!consulta.trim()) return;
-    onBuscar(consulta, numResultados[0],modeloEmbeddings);
+    onBuscar(consulta, numResultados[0], modeloEmbeddings);
   };
 
   return (
@@ -21,7 +23,7 @@ const Buscador = ({ onBuscar }) => {
       <CardHeader>
         <CardTitle className="!flex !items-center !gap-2">
           <Search className="!h-5 !w-5" />
-          Buscador
+          {t("searchComponent.title")} 
         </CardTitle>
       </CardHeader>
 
@@ -29,7 +31,7 @@ const Buscador = ({ onBuscar }) => {
         {/* Campo de búsqueda */}
         <div className="!space-y-2">
           <Input
-            placeholder="Ejemplo: informática"
+            placeholder={t("searchComponent.placeholder")} 
             value={consulta}
             onChange={(e) => setConsulta(e.target.value)}
             className="!text-lg !py-3"
@@ -40,7 +42,7 @@ const Buscador = ({ onBuscar }) => {
         {/* Controles */}
         <div className="!grid !gap-6 md:!grid-cols-2">
           <div className="!space-y-3">
-            <label className="!text-sm !font-medium">Número de resultados</label>
+            <label className="!text-sm !font-medium">{t("searchComponent.numResultsLabel")}</label> 
             <div className="!space-y-2 !mt-2">
               <Slider
                 value={numResultados}
@@ -59,13 +61,13 @@ const Buscador = ({ onBuscar }) => {
           </div>
 
           <div className="!space-y-3">
-            <label className="!text-sm !font-medium">Modelo de Embeddings</label>
+            <label className="!text-sm !font-medium">{t("searchComponent.embeddingsModelLabel")}</label> 
             <select
               value={modeloEmbeddings}
               onChange={(e) => setModeloEmbeddings(e.target.value)}
               className="!w-full !px-3 !py-2 !border !border-input !rounded-md !bg-background"
             >
-              <option value="all-MiniLM-L6-v2">all-MiniLM-L6-v2 (por defecto)</option>
+              <option value="all-MiniLM-L6-v2">{t("searchComponent.defaultModelOption")}</option> 
               <option value="all-mpnet-base-v2">all-mpnet-base-v2</option>
               <option value="paraphrase-multilingual-MiniLM-L12-v2">paraphrase-multilingual-MiniLM-L12-v2</option>
               <option value="paraphrase-multilingual-mpnet-base-v2">paraphrase-multilingual-mpnet-base-v2</option>
@@ -80,7 +82,7 @@ const Buscador = ({ onBuscar }) => {
           className="!w-full !bg-black hover:!bg-gray-800 !text-white !py-3 !text-lg"
           size="lg"
         >
-          Buscar competencias
+          {t("searchComponent.searchButton")} 
         </Button>
       </CardContent>
     </Card>

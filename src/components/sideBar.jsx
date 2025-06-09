@@ -18,25 +18,32 @@ import {
   ChevronRight,
 } from "lucide-react"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
+import { useTranslation } from "react-i18next"; 
 
-const userRole = "admin"
-
-
-const userMenuItems = [
-  { title: "Competencias ESCO", url: "/usuario/competencias", icon: BookOpen },
-  { title: "Ocupaciones ESCO", url: "/usuario/ocupaciones", icon: Users },
-  { title: "Foro", url: "/usuario/foro", icon: MessageSquare },
-  { title: "Buscador ESCO", url: "/usuario/buscador", icon: Search },
-]
-
-const adminMenuItems = [
-  { title: "Usuarios", url: "/usuarios", icon: Users },
-  { title: "Estadísticas", url: "/estadisticas", icon: BarChart3 },
-]
+const userRole = "admin" // Esto debería venir del AuthContext en un entorno real
+const currentUser = { // Esto debería venir del AuthContext en un entorno real
+  name: "María García",
+  email: "maria.garcia@universidad.edu",
+  avatar: "https://ui-avatars.com/api/?name=MG&background=00a19a&color=fff",
+}
 
 const SideBar = () => {
+  const { t } = useTranslation("common"); 
   const location = useLocation()
   const [isMobileOpen, setIsMobileOpen] = useState(false)
+
+  // Define los items del menú aquí para usar las traducciones
+  const userMenuItems = [
+    { title: t("sidebar.competenciasEsco"), url: "/usuario/competencias", icon: BookOpen },
+    { title: t("sidebar.ocupacionesEsco"), url: "/usuario/ocupaciones", icon: Users },
+    { title: t("sidebar.foro"), url: "/usuario/foro", icon: MessageSquare },
+    { title: t("sidebar.buscadorEsco"), url: "/usuario/buscador", icon: Search },
+  ]
+
+  const adminMenuItems = [
+    { title: t("sidebar.users"), url: "/usuarios", icon: Users }, 
+    { title: t("sidebar.statistics"), url: "/estadisticas", icon: BarChart3 },
+  ]
 
   const isActive = (url) => location.pathname === url
 
@@ -72,20 +79,20 @@ const SideBar = () => {
             : "!fixed !w-64 !h-screen -!translate-x-full !hidden md:!flex md:!static md:!w-64 md:!translate-x-0")
         }
       >
-        {/* Header */}
+        {/* Header del Sidebar */}
         <div className="!flex !items-center !gap-2 !px-4 !py-4 !border-b !shrink-0">
           <div className="!flex !h-8 !w-8 !items-center !justify-center !rounded-lg !bg-[#00a19a] !text-white !font-bold">
             E
           </div>
           <div>
-            <p className="!text-sm !font-semibold">ESCO para todos</p>
-            <p className="!text-xs !text-muted-foreground">Intranet</p>
+            <p className="!text-sm !font-semibold">{t("sidebar.titlePrefix")}</p>
+            <p className="!text-xs !text-muted-foreground">{t("sidebar.titleSuffix")}</p>
           </div>
         </div>
 
         {/* Menú principal con scroll independiente */}
         <div className="!flex-1 !overflow-auto !px-2 !py-4">
-          <p className="!text-xs !font-medium !text-muted-foreground !mb-2">Principal</p>
+          <p className="!text-xs !font-medium !text-muted-foreground !mb-2">{t("sidebar.mainSection")}</p>
           <nav className="!flex !flex-col !gap-1">
             {userMenuItems.map(({ title, url, icon: Icon }) => {
               const active = isActive(url)
@@ -112,7 +119,7 @@ const SideBar = () => {
 
           {userRole === "admin" && (
             <>
-              <p className="!text-xs !font-medium !text-muted-foreground !mt-6 !mb-2">Administración</p>
+              <p className="!text-xs !font-medium !text-muted-foreground !mt-6 !mb-2">{t("sidebar.adminSection")}</p>
               <nav className="!flex !flex-col !gap-1">
                 {adminMenuItems.map(({ title, url, icon: Icon }) => {
                   const active = isActive(url)
@@ -139,9 +146,10 @@ const SideBar = () => {
             </>
           )}
         </div>
+
       </aside>
     </>
-  )
+    )
 }
 
 export default SideBar

@@ -3,8 +3,10 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight } from "lucide-react"
 import { useEffect, useState } from "react"
+import { useTranslation } from "react-i18next"; 
 
 const OcupacionItem = ({ ocupacion }) => {
+  const { t } = useTranslation("ocupacion");
   const [conteo, setConteo] = useState({ essential: 0, optional: 0 });
 
   useEffect(() => {
@@ -33,8 +35,8 @@ const OcupacionItem = ({ ocupacion }) => {
             <div className="!flex !flex-wrap !items-center !gap-3 !min-w-0">
               <h3 className="!font-semibold !text-lg !m-0">{ocupacion.nombre}</h3>
               <div className="!flex !gap-2">
-                <Badge variant="outline">ISCO: {ocupacion.codigoIsco}</Badge>
-                <Badge variant="secondary">Educación</Badge>
+                <Badge variant="outline">{t("occupationItem.isco")}: {ocupacion.codigoIsco}</Badge> 
+                <Badge variant="secondary">{t("occupationItem.education")}</Badge> 
               </div>
             </div>
 
@@ -45,11 +47,11 @@ const OcupacionItem = ({ ocupacion }) => {
             <div className="!flex !items-center !gap-4 !text-sm !flex-wrap">
               <span className="!flex !items-center !gap-1">
                 <span className="!font-medium !text-green-600">{conteo.essential}</span>
-                <span className="!text-muted-foreground">competencias esenciales</span>
+                <span className="!text-muted-foreground">{t("occupationItem.essentialCompetencies", { count: conteo.essential })}</span> {/* Traducido con interpolación */}
               </span>
               <span className="!flex !items-center !gap-1">
                 <span className="!font-medium !text-blue-600">{conteo.optional}</span>
-                <span className="!text-muted-foreground">competencias opcionales</span>
+                <span className="!text-muted-foreground">{t("occupationItem.optionalCompetencies", { count: conteo.optional })}</span> {/* Traducido con interpolación */}
               </span>
             </div>
           </div>
@@ -59,9 +61,9 @@ const OcupacionItem = ({ ocupacion }) => {
             to={`/usuario/ocupaciones/${ocupacion.id}`}
             className="!self-center !w-full sm:!w-auto !inline-flex !items-center !justify-center !gap-2 !px-4 !py-2 !text-sm !font-medium !border !border-input !rounded-md !transition-colors !duration-200 !bg-background hover:!bg-muted/50 !text-foreground !cursor-pointer"
             >
-                Ver detalles
-                <ArrowRight className="!h-4 !w-4" />
-            </Link>
+              {t("occupationItem.viewDetails")} 
+              <ArrowRight className="!h-4 !w-4" />
+          </Link>
         </div>
       </CardContent>
     </Card>

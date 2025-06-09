@@ -1,7 +1,7 @@
 import { IonContent, IonPage } from "@ionic/react";
 import Header from "../header";
 import SideBar from "../sideBar";
-
+import Footer from "../footer";
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -13,9 +13,11 @@ import CompetenciaItem from "../competencias/CompetenciaItem";
 import { OcupacionesService } from "@/services/ocupaciones-service";
 import { CompetenciaService } from "@/services/competencia-service";
 import { DatosService } from "@/services/datos-service";
+import { useTranslation } from "react-i18next";
 
 
 const OcupacionDetalle = () => {
+    const { t } = useTranslation("ocupacion");
     const [usuario, setUsuario] = useState(null);
     const [usuarioCompetencias, setUsuarioCompetencias] = useState(new Set())
     const [error, setError] = useState(null);
@@ -41,19 +43,18 @@ const OcupacionDetalle = () => {
             .then((datos) => {
                 setCompetenciasDisponibles(datos)
             })
-            .catch(() => setMensaje("Error al cargar los datos de las competencias")); 
+            .catch(() => setMensaje(t("occupationDetail.errorLoadingCompetencies"))); 
         OcupacionesService.obtenerTodas()
             .then((datos) => {
                 setOcupacion(datos.find((o) => o.id === id))
             })
-            .catch(() => setMensaje("Error al cargar los datos de las ocupaciones")); 
-         
-    }, []);
-    
+            .catch(() => setMensaje(t("occupationDetail.errorLoadingOccupations"))); 
+          
+    }, [id, t]); // Añadir 't' a las dependencias del useEffect
 
-    if(!ocupacion || !competenciasDisponibles || !usuario || usuarioCompetencias.length === 0){
+    if(!ocupacion || !competenciasDisponibles || !usuario || usuarioCompetencias.size === 0){ // Usar .size para Sets
 
-        return <h1>Loading...</h1>
+        return <h1>{t("occupationDetail.loading")}</h1> 
     }
     
     const idsEsenciales = new Set(
@@ -72,48 +73,48 @@ const OcupacionDetalle = () => {
     const competenciasOpcionales = competenciasDisponibles.filter(c => idsOpcionales.has(c.id));
     const todos = competenciasDisponibles.filter(c => idsEsenciales.has(c.id) || idsOpcionales.has(c.id));
 
-    const toggleCompetencia = async (id) => {
+    const toggleCompetencia = async (competenciaId) => { // Renombrado id a competenciaId para claridad
         if (!usuario) return; 
 
-        const yaTiene = usuarioCompetencias.has(id);
+        const yaTiene = usuarioCompetencias.has(competenciaId); // Usar competenciaId
         try {
             if (yaTiene) {
-                await CompetenciaService.eliminarCompetencias([id]);
-                setMensaje("Competencia eliminada");
+                await CompetenciaService.eliminarCompetencias([competenciaId]); // Usar competenciaId
+                setMensaje(t("occupationDetail.competenceRemoved")); 
 
                 setUsuarioCompetencias(prev => {
                     const nuevoSet = new Set(prev);
-                    nuevoSet.delete(id);
+                    nuevoSet.delete(competenciaId); // Usar competenciaId
                     return nuevoSet;
                 });
 
             } else {
-                await CompetenciaService.asignarCompetencias([id]);
-                setMensaje("Competencia añadida");
+                await CompetenciaService.asignarCompetencias([competenciaId]); // Usar competenciaId
+                setMensaje(t("occupationDetail.competenceAdded")); 
 
                 setUsuarioCompetencias(prev => {
                     const nuevoSet = new Set(prev);
-                    nuevoSet.add(id);
+                    nuevoSet.add(competenciaId); // Usar competenciaId
                     return nuevoSet;
                 });
 
             }
             await fetchUsuarioActualizado();
         } catch (error) {
-            setMensaje("Error al añadir la competencia");
+            setMensaje(t("occupationDetail.errorTogglingCompetence")); 
         }
     };
 
-    const enPerfil = (id) =>{
-      return usuarioCompetencias.has(id);
-  }
+    const enPerfil = (competenciaId) =>{ // Renombrado id a competenciaId para claridad
+      return usuarioCompetencias.has(competenciaId); // Usar competenciaId
+    }
 
     return (
         <IonPage>
             <IonContent fullscreen>
                 <Header />
 
-                <div className="flex flex-col md:flex-row flex-1 min-h-[calc(100vh-120px)]">   
+                <div className="flex flex-col md:flex-row flex-1 min-h-[calc(100vh-120px)]"> 
                     <SideBar />
 
                     <div className="flex-1 ion-padding overflow-auto">
@@ -121,7 +122,7 @@ const OcupacionDetalle = () => {
                         <div className="!space-y-6">
                             <div className="!flex !items-center !gap-4">
                                 <Button variant="ghost" onClick={() => navigate(-1)}>
-                                <ArrowLeft className="!mr-2 !h-4 !w-4" /> Volver a ocupaciones
+                                <ArrowLeft className="!mr-2 !h-4 !w-4" /> {t("occupationDetail.backToOccupations")}
                                 </Button>
                             </div>
 
@@ -131,13 +132,13 @@ const OcupacionDetalle = () => {
                                     <div className="!space-y-2">
                                     <CardTitle className="!text-2xl">{ocupacion?.nombre}</CardTitle>
                                     <div className="!flex !gap-2">
-                                        <Badge variant="outline">ISCO: {ocupacion?.codigoIsco}</Badge>
-                                        <Badge variant="secondary">Educación</Badge>
+                                        <Badge variant="outline">{t("occupationDetail.iscoPrefix")}: {ocupacion?.codigoIsco}</Badge>
+                                        <Badge variant="secondary">{t("occupationDetail.educationBadge")}</Badge>
                                     </div>
                                     </div>
                                 </div>
                                 <CardDescription className="!text-base !leading-relaxed">
-                                    {ocupacion?.descripcion}
+                                        {ocupacion?.descripcion}
                                 </CardDescription>
                                 </CardHeader>
                             </Card>
@@ -145,39 +146,39 @@ const OcupacionDetalle = () => {
                             <div className="!grid !gap-4 md:!grid-cols-3">
                                 <Card>
                                 <CardHeader className="!flex !flex-row !items-center !justify-between !space-y-0 !pb-2">
-                                    <CardTitle className="!text-sm !font-medium">Total Competencias</CardTitle>
+                                    <CardTitle className="!text-sm !font-medium">{t("occupationDetail.totalCompetencies")}</CardTitle>
                                     <BookOpen className="!h-4 !w-4 text-muted-foreground" />
                                 </CardHeader>
                                 <CardContent>
                                     <div className="!text-2xl !font-bold">{ocupacion?.competencias.length}</div>
-                                    <p className="!text-xs text-muted-foreground">Competencias asociadas</p>
+                                    <p className="!text-xs text-muted-foreground">{t("occupationDetail.associatedCompetencies")}</p>
                                 </CardContent>
                                 </Card>
                                 <Card>
                                 <CardHeader className="!flex !flex-row !items-center !justify-between !space-y-0 !pb-2">
-                                    <CardTitle className="!text-sm !font-medium">Esenciales</CardTitle>
+                                    <CardTitle className="!text-sm !font-medium">{t("occupationDetail.essentialCount")}</CardTitle>
                                 </CardHeader>
                                 <CardContent>
                                     <div className="!text-2xl !font-bold !text-green-600">{competenciasEsenciales?.length}</div>
-                                    <p className="!text-xs text-muted-foreground">Competencias esenciales</p>
+                                    <p className="!text-xs text-muted-foreground">{t("occupationDetail.essentialCompetenciesLabel")}</p>
                                 </CardContent>
                                 </Card>
                                 <Card>
                                 <CardHeader className="!flex !flex-row !items-center !justify-between !space-y-0 !pb-2">
-                                    <CardTitle className="!text-sm !font-medium">Opcionales</CardTitle>
+                                    <CardTitle className="!text-sm !font-medium">{t("occupationDetail.optionalCount")}</CardTitle>
                                 </CardHeader>
                                 <CardContent>
                                     <div className="!text-2xl !font-bold !text-blue-600">{competenciasOpcionales?.length}</div>
-                                    <p className="!text-xs text-muted-foreground">Competencias opcionales</p>
+                                    <p className="!text-xs text-muted-foreground">{t("occupationDetail.optionalCompetenciesLabel")}</p>
                                 </CardContent>
                                 </Card>
                             </div>
 
                             <Tabs defaultValue="esenciales" className="!space-y-6">
                                 <TabsList className="!flex !flex-wrap !bg-muted !p-[3px] !gap-[3px] !rounded-lg !w-full !h-auto">
-                                    <TabsTrigger value="esenciales" className="!p-2">Competencias Esenciales ({competenciasEsenciales?.length})</TabsTrigger>
-                                    <TabsTrigger value="opcionales" className="!p-2">Competencias Opcionales ({competenciasOpcionales?.length})</TabsTrigger>
-                                    <TabsTrigger value="todas" className="!p-2">Todas las Competencias ({ocupacion?.competencias.length})</TabsTrigger>
+                                    <TabsTrigger value="esenciales" className="!p-2">{t("occupationDetail.tabEssential", { count: competenciasEsenciales?.length })}</TabsTrigger> {/* Traducido con interpolación */}
+                                    <TabsTrigger value="opcionales" className="!p-2">{t("occupationDetail.tabOptional", { count: competenciasOpcionales?.length })}</TabsTrigger> {/* Traducido con interpolación */}
+                                    <TabsTrigger value="todas" className="!p-2">{t("occupationDetail.tabAll", { count: ocupacion?.competencias.length })}</TabsTrigger> {/* Traducido con interpolación */}
                                 </TabsList>
 
                                 <TabsContent value="esenciales" className="!space-y-4">
@@ -194,7 +195,7 @@ const OcupacionDetalle = () => {
 
                                 <TabsContent value="todas" className="!space-y-4">
                                 {todos?.map((c) => (
-                                    <CompetenciaItem key={c.id} categoria={c.tipoRelacion} competencia={c} asignado={enPerfil(c.id)} onToggle={() => toggleCompetencia(c.id)} />
+                                    <CompetenciaItem key={c.id} categoria={c.tipoRelacion || 'unknown'} competencia={c} asignado={enPerfil(c.id)} onToggle={() => toggleCompetencia(c.id)} />
                                 ))}
                                 </TabsContent>
                             </Tabs>
@@ -203,6 +204,7 @@ const OcupacionDetalle = () => {
                     </div>
                 </div>
 
+                <Footer />
             </IonContent>
         </IonPage>
     )

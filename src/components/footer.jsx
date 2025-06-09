@@ -1,4 +1,3 @@
-// src/components/footer.jsx
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { IonFooter, IonToolbar } from '@ionic/react';
@@ -33,7 +32,8 @@ const Footer = () => {
                 <NavLink to="/" className="flex items-center">
                   <img src={logo} alt="ESCO para todos" className="h-10 w-auto" />
                 </NavLink>
-                <p className="text-sm text-gray-300">{t('footer.description')}</p>
+            
+                <p className="text-sm text-gray-300">{t('footer.description')}</p> 
               </div>
               {/* Navegación */}
               <div>
@@ -43,7 +43,7 @@ const Footer = () => {
                     <li key={item.name}>
                       <NavLink
                         to={item.href}
-                        className="text-white hover:text-blue-400 no-underline transition-colors"
+                        className="!text-white hover:!text-blue-400 no-underline transition-colors"
                       >
                         {item.name}
                       </NavLink>
@@ -61,7 +61,7 @@ const Footer = () => {
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-white hover:text-blue-400 no-underline transition-colors"
+                        className="!text-white hover:!text-blue-400 no-underline transition-colors"
                       >
                         {item.name}
                       </a>
@@ -77,7 +77,7 @@ const Footer = () => {
                     <li key={item.name}>
                       <NavLink
                         to={item.href}
-                        className="text-white hover:text-blue-400 no-underline transition-colors"
+                        className="!text-white hover:!text-blue-400 no-underline transition-colors"
                       >
                         {item.name}
                       </NavLink>
@@ -100,7 +100,7 @@ const Footer = () => {
               {mobileSections.map((section, index) => (
                 <div key={index} className="border-b border-gray-700 pb-2"> {/* Separador para cada sección */}
                   <button
-                    onClick={() => setShowFull((prev) => (prev === section.title ? null : section.title))} // Cambia para expandir/colapsar por sección
+                    onClick={() => setShowFull((prev) => (prev === section.title ? null : section.title))} 
                     className="flex justify-between items-center w-full text-sm font-semibold text-white hover:text-blue-400 py-2"
                   >
                     {section.title}
@@ -111,15 +111,15 @@ const Footer = () => {
                     )}
                   </button>
 
-                  {showFull === section.title && ( // Mostrar solo si esta sección está "activa"
+                  {showFull === section.title && ( 
                     <ul className="space-y-1 mt-2 text-sm text-gray-300">
                       {section.links.map((item) => (
-                        <li key={item.name} className="block text-left"> {/* Alineación de texto a la izquierda */}
+                        <li key={item.name} className="block text-left">
                           {section.type === 'navlink' ? (
                             <NavLink
                               to={item.href}
-                              className="block text-white hover:text-blue-400 no-underline transition-colors"
-                              onClick={() => setShowFull(null)} // Cierra la sección al navegar
+                              className="block !text-white hover:!text-blue-400 no-underline transition-colors" 
+                              onClick={() => setShowFull(null)} 
                             >
                               {item.name}
                             </NavLink>
@@ -128,7 +128,7 @@ const Footer = () => {
                               href={item.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="block text-white hover:text-blue-400 no-underline transition-colors"
+                              className="block !text-white hover:!text-blue-400 no-underline transition-colors" 
                             >
                               {item.name}
                             </a>
@@ -143,8 +143,8 @@ const Footer = () => {
           </div>
 
           {/* Derechos comunes */}
-          <div className="border-t border-gray-700 pt-4 pb-4 px-4"> {/* Añadido pb-4 para más espacio */}
-            <p className="text-xs text-center text-gray-400">
+          <div className="border-t border-gray-700 pt-4 pb-4 px-4"> 
+            <p className="text-xs text-center text-gray-400"> 
               &copy; {new Date().getFullYear()} {t('footer.copyright')}
             </p>
             <div className="mt-2 flex justify-center">
