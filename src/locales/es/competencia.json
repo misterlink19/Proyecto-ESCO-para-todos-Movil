@@ -1,0 +1,30 @@
+{
+  "item": {
+    "type": {
+      "skillCompetence": "Habilidad",
+      "knowledge": "Conocimiento",
+      "default": "Tipo"
+    },
+    "category": {
+      "essential": "Esencial",
+      "optional": "Opcional",
+      "default": "Categoría"
+    },
+    "actions": {
+      "remove": "Quitar",
+      "add": "Añadir"
+    }
+  },
+  "explore": {
+    "title": "Explorar Competencias",
+    "description": "Busca y filtra competencias para añadir a tu perfil",
+    "searchPlaceholder": "Buscar competencias...",
+    "allTypesOption": "Todos los tipos",
+    "noCompetenciesFound": "No se encontraron competencias que coincidan con los filtros seleccionados."
+  },
+  "profile": { 
+    "title": "Mi Perfil de Competencias",
+    "description": "Competencias añadidas a tu perfil profesional",
+    "noCompetenciesAdded": "No has añadido competencias a tu perfil aún. Explora las disponibles y añádelas con el botón \"+\"."
+  }
+}

@@ -24,7 +24,7 @@
     "open_menu": "Open menu"
   },
   "footer": {
-    "description": "ESCO classification-based educational platform to facilitate access to skills and occupations.",
+    "description": "Educational platform based on the ESCO classification to facilitate access to skills and occupations.",
     "navigationTitle": "Navigation",
     "navigationLinks": [
       { "name": "Home", "href": "/" },
@@ -34,8 +34,8 @@
     ],
     "resourcesTitle": "Resources",
     "resourcesLinks": [
-      { "name": "Official ESCO", "href": "https://esco.ec.europa.eu/es" },
-      { "name": "Skills and Competences", "href": "https://ec.europa.eu/esco/portal/skill" },
+      { "name": "ESCO Official", "href": "https://esco.ec.europa.eu/es" },
+      { "name": "Skills and Competencies", "href": "https://ec.europa.eu/esco/portal/skill" },
       { "name": "Occupations", "href": "https://ec.europa.eu/esco/portal/occupation" }
     ],
     "legalTitle": "Legal",
@@ -50,5 +50,17 @@
     "providerError": "useAuth must be used within an AuthProvider",
     "initialLoadingMessage": "Loading initial session...",
     "defaultUser": "User"
+  },
+  "sidebar": {  
+    "titlePrefix": "ESCO for all",
+    "titleSuffix": "Intranet",
+    "mainSection": "Main",
+    "competenciasEsco": "ESCO Competencies",
+    "ocupacionesEsco": "ESCO Occupations",
+    "foro": "Forum",
+    "buscadorEsco": "ESCO Searcher",
+    "adminSection": "Administration",
+    "users": "Users",
+    "statistics": "Statistics"
   }
 }

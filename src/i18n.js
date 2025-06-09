@@ -12,6 +12,10 @@ import homeEN from "./locales/en/home.json";
 import loginEN from "./locales/en/login.json";
 import registerEN from "./locales/en/register.json";
 import profileEN from "./locales/en/perfil.json";
+import ocupacionEN from "./locales/en/ocupacion.json";
+import analiticaEN from "./locales/en/analitica.json";
+import buscadorESCOEN from "./locales/en/buscadorESCO.json";
+import competenciaEN from "./locales/en/competencia.json";
 
 // Espaniol
 import commonES from './locales/es/common.json';
@@ -21,7 +25,12 @@ import forosES from './locales/es/foros.json';
 import homeES from './locales/es/home.json';
 import loginES from './locales/es/login.json';
 import registerES from './locales/es/register.json';
-import profileES from './locales/es/perfil.json'; 
+import profileES from './locales/es/perfil.json';
+import ocupacionES from './locales/es/ocupacion.json';
+import analiticaES from './locales/es/analitica.json';
+import buscadorESCOES from './locales/es/buscadorESCO.json';
+import competenciaES from './locales/es/competencia.json'
+
 // Portugues
 import commonPT from './locales/pt/common.json';
 import aboutPT from './locales/pt/about.json';
@@ -31,6 +40,10 @@ import homePT from './locales/pt/home.json';
 import loginPT from './locales/pt/login.json';
 import registerPT from './locales/pt/register.json';
 import profilePT from './locales/pt/perfil.json';
+import ocupacionPT from './locales/pt/ocupacion.json';
+import analiticaPT from './locales/pt/analitica.json';
+import buscadorESCAPT from './locales/pt/buscadorESCO.json';
+import competenciaPT from './locales/pt/competencia.json'; 
 
 
 const resources = {
@@ -42,7 +55,11 @@ const resources = {
     home: homeEN,
     login: loginEN,
     register: registerEN,
-    profile: profileEN, 
+    profile: profileEN,
+    ocupacion: ocupacionEN,
+    analitica: analiticaEN,
+    buscadorESCO: buscadorESCOEN,
+    competencia: competenciaEN, 
   },
   es: {
     common: commonES,
@@ -53,6 +70,10 @@ const resources = {
     login: loginES,
     register: registerES,
     profile: profileES,
+    ocupacion: ocupacionES,
+    analitica: analiticaES,
+    buscadorESCO: buscadorESCOES,
+    competencia: competenciaES,
   },
   pt: {
     common: commonPT,
@@ -62,7 +83,11 @@ const resources = {
     home: homePT,
     login: loginPT,
     register: registerPT,
-    profile: profilePT, 
+    profile: profilePT,
+    ocupacion: ocupacionPT,
+    analitica: analiticaPT,
+    buscadorESCO: buscadorESCAPT,
+    competencia: competenciaPT, 
   }
 };
 
@@ -80,7 +105,8 @@ i18n
         order: ['queryString', 'cookie', 'localStorage', 'navigator'],
         caches: ['localStorage']
     },
-    ns: ['common', 'about', 'contact', 'foros', 'home', 'login', 'register', 'profile'], 
+   
+    ns: ['common', 'about', 'contact', 'foros', 'home', 'login', 'register', 'profile', 'ocupacion', 'analitica', 'buscadorESCO', 'competencia'],
     defaultNS: 'common'
   });
 

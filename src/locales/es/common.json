@@ -10,7 +10,7 @@
     "user": "Usuario",
     "edit_profile": "Editar Perfil",
     "view_profile": "Ver Perfil",
-    "usuarios": "Users"
+    "usuarios": "Usuarios"  
   },
   "language": {
     "es_short": "ES",
@@ -46,9 +46,21 @@
     ],
     "copyright": "ESCO para todos. Todos los derechos reservados."
   },
-  "authContext": {                             
+  "authContext": {
     "providerError": "useAuth debe ser utilizado dentro de un AuthProvider",
     "initialLoadingMessage": "Cargando sesión inicial...",
     "defaultUser": "Usuario"
+  },
+  "sidebar": { 
+    "titlePrefix": "ESCO para todos",
+    "titleSuffix": "Intranet",
+    "mainSection": "Principal",
+    "competenciasEsco": "Competencias ESCO",
+    "ocupacionesEsco": "Ocupaciones ESCO",
+    "foro": "Foro",
+    "buscadorEsco": "Buscador ESCO",
+    "adminSection": "Administración",
+    "users": "Usuarios",
+    "statistics": "Estadísticas"
   }
 }

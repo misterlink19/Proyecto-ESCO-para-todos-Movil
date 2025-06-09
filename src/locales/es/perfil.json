@@ -35,17 +35,22 @@
       "unknown_error": "Error desconocido",
       "error_updating_profile": "Error al actualizar el perfil:"
     },
-    "suggestions":{
+    "suggestions": {
       "title": "Ocupaciones Sugeridas",
       "none": "No existen Ocupaciones sugeridas",
-      "iscoPrefix": "ISCO" 
+      "iscoPrefix": "ISCO"
+    },
+    "search": {
+      "title": "Buscar usuarios",
+      "placeholder": "Buscar por nombre",
+      "no_users_found": "No se encontraron usuarios."
     }
   },
   "roles": {
     "administrador": "Administrador",
     "USER": "Usuario"
   },
-  "datosService": {                                          
+  "datosService": {
     "tokenNotAvailable": "Token no disponible. El usuario no está autenticado.",
     "fetchProfileGenericError": "Error genérico al obtener el perfil de usuario.",
     "fetchProfileUnexpectedResponse": "Respuesta inesperada del servidor al obtener el perfil.",

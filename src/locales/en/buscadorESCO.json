@@ -1,0 +1,10 @@
+{
+  "searchComponent": {
+    "title": "Search Engine",
+    "placeholder": "Example: computer science",
+    "numResultsLabel": "Number of results",
+    "embeddingsModelLabel": "Embeddings Model",
+    "defaultModelOption": "all-MiniLM-L6-v2 (default)",
+    "searchButton": "Search competencies"
+  }
+}

@@ -47,8 +47,20 @@
     "copyright": "ESCO para todos. Todos os direitos reservados."
   },
   "authContext": {
-    "providerError": "useAuth deve ser usado dentro de um AuthProvider",
+    "providerError": "useAuth deve ser utilizado dentro de um AuthProvider",
     "initialLoadingMessage": "Carregando sessão inicial...",
     "defaultUser": "Usuário"
+  },
+  "sidebar": { 
+    "titlePrefix": "ESCO para todos",
+    "titleSuffix": "Intranet",
+    "mainSection": "Principal",
+    "competenciasEsco": "Competências ESCO",
+    "ocupacoesEsco": "Ocupações ESCO",
+    "foro": "Fórum",
+    "buscadorEsco": "Buscador ESCO",
+    "adminSection": "Administração",
+    "users": "Usuários",
+    "statistics": "Estatísticas"
   }
 }

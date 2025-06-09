@@ -1,0 +1,10 @@
+{
+  "searchComponent": {
+    "title": "Buscador",
+    "placeholder": "Ejemplo: informática",
+    "numResultsLabel": "Número de resultados",
+    "embeddingsModelLabel": "Modelo de Embeddings",
+    "defaultModelOption": "all-MiniLM-L6-v2 (por defecto)",
+    "searchButton": "Buscar competencias"
+  }
+}

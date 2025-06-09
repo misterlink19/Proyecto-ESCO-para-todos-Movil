@@ -38,7 +38,12 @@
     "suggestions":{
       "title": "Suggested Occupations",
       "none": "No suggested Occupations exist",
-      "iscoPrefix": "ISCO" 
+      "iscoPrefix": "ISCO"
+    },
+    "search": {
+      "title": "Search users",
+      "placeholder": "Search by name",
+      "no_users_found": "No users found."
     }
   },
   "roles": {

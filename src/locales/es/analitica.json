@@ -1,0 +1,13 @@
+{
+  "chart": {
+    "noDataRegistered": "No se han registrado datos"
+  },
+  "searchTable": {
+    "title": "Top 10 Términos de Búsqueda",
+    "description": "Los términos más buscados en la plataforma",
+    "positionHeader": "Posición",
+    "searchTermHeader": "Término de Búsqueda",
+    "quantityHeader": "Cantidad",
+    "percentageHeader": "Porcentaje"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "item": {
+    "type": {
+      "skillCompetence": "Skill",
+      "knowledge": "Knowledge",
+      "default": "Type"
+    },
+    "category": {
+      "essential": "Essential",
+      "optional": "Optional",
+      "default": "Category"
+    },
+    "actions": {
+      "remove": "Remove",
+      "add": "Add"
+    }
+  },
+  "explore": {
+    "title": "Explore Competencies",
+    "description": "Search and filter competencies to add to your profile",
+    "searchPlaceholder": "Search competencies...",
+    "allTypesOption": "All types",
+    "noCompetenciesFound": "No competencies found matching the selected filters."
+  },
+  "profile": {
+    "title": "My Competency Profile",
+    "description": "Competencies added to your professional profile",
+    "noCompetenciesAdded": "You haven't added competencies to your profile yet. Explore available ones and add them using the \"+\" button."
+  }
+}

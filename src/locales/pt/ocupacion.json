@@ -1,0 +1,29 @@
+{
+  "occupationItem": {
+    "isco": "ISCO",
+    "education": "Educação",
+    "essentialCompetencies": "{{count}} competências essenciais",
+    "optionalCompetencies": "{{count}} competências opcionais",
+    "viewDetails": "Ver detalhes"
+  },
+  "occupationDetail": {
+    "loading": "Carregando...",
+    "backToOccupations": "Voltar para ocupações",
+    "iscoPrefix": "ISCO",
+    "educationBadge": "Educação",
+    "totalCompetencies": "Total de Competências",
+    "associatedCompetencies": "Competências associadas",
+    "essentialCount": "Essenciais",
+    "essentialCompetenciesLabel": "Competências essenciais",
+    "optionalCount": "Opcionais",
+    "optionalCompetenciesLabel": "Competências opcionais",
+    "tabEssential": "Competências Essenciais ({{count}})",
+    "tabOptional": "Competências Opcionais ({{count}})",
+    "tabAll": "Todas as Competências ({{count}})",
+    "errorLoadingCompetencies": "Erro ao carregar dados das competências",
+    "errorLoadingOccupations": "Erro ao carregar dados das ocupações",
+    "competenceRemoved": "Competência removida",
+    "competenceAdded": "Competência adicionada",
+    "errorTogglingCompetence": "Erro ao adicionar competência"
+  }
+}
